@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nested Loops – Python II</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&family=Source+Code+Pro:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f0f4ff;
+    --card: #ffffff;
+    --outer: #ff6b6b;
+    --inner: #4ecdc4;
+    --accent: #ffd93d;
+    --purple: #a29bfe;
+    --green: #55efc4;
+    --dark: #2d3436;
+    --text: #2d3436;
+    --muted: #636e72;
+    --shadow: 0 8px 32px rgba(0,0,0,0.10);
+    --radius: 20px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    text-align: center;
+    padding: 60px 24px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 80% 20%, rgba(255,255,255,0.15) 0%, transparent 60%);
+  }
+  .hero-badge {
+    background: var(--accent);
+    color: #333;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 6px 18px;
+    border-radius: 30px;
+    display: inline-block;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(42px, 8vw, 80px);
+    letter-spacing: 2px;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .hero p {
+    font-size: 18px;
+    opacity: 0.9;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  .loop-emoji {
+    font-size: 60px;
+    display: block;
+    margin-bottom: 12px;
+    animation: spin 4s linear infinite;
+  }
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  /* NAV TABS */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 24px 16px 0;
+    background: white;
+    border-bottom: 3px solid var(--bg);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+  }
+  .tab-btn {
+    background: var(--bg);
+    border: none;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 10px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--muted);
+  }
+  .tab-btn.active, .tab-btn:hover {
+    background: #667eea;
+    color: white;
+    transform: translateY(-2px);
+  }
+
+  /* SECTIONS */
+  .section { display: none; padding: 40px 16px; max-width: 900px; margin: 0 auto; }
+  .section.active { display: block; }
+
+  /* CARDS */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--shadow);
+    margin-bottom: 24px;
+  }
+  .card-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 24px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* CONCEPT VISUAL */
+  .loop-visual {
+    border: 3px dashed var(--outer);
+    border-radius: 16px;
+    padding: 20px;
+    margin: 16px 0;
+    position: relative;
+    background: #fff5f5;
+  }
+  .loop-visual .loop-label {
+    position: absolute;
+    top: -14px; left: 16px;
+    background: var(--outer);
+    color: white;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 2px 12px;
+    border-radius: 20px;
+  }
+  .loop-visual .inner-box {
+    border: 3px dashed var(--inner);
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 8px;
+    background: #f0fffe;
+    position: relative;
+  }
+  .loop-visual .inner-box .loop-label {
+    background: var(--inner);
+    top: -14px; left: 12px;
+  }
+  code, .code-block {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 14px;
+  }
+  .code-block {
+    background: #2d3436;
+    color: #dfe6e9;
+    border-radius: 14px;
+    padding: 20px 24px;
+    line-height: 1.9;
+    overflow-x: auto;
+  }
+  .code-block .c-outer { color: #ff6b6b; font-weight: 700; }
+  .code-block .c-inner { color: #4ecdc4; font-weight: 700; }
+  .code-block .c-print { color: #ffd93d; }
+  .code-block .c-kw { color: #a29bfe; }
+  .code-block .c-num { color: #55efc4; }
+
+  /* OUTPUT BOX */
+  .output-box {
+    background: #1e272e;
+    color: #55efc4;
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-top: 12px;
+  }
+
+  /* RULES */
+  .rule-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f4ff;
+    font-size: 15px;
+  }
+  .rule-item:last-child { border: none; }
+  .rule-num {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  /* STEP TABLE */
+  .step-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+  .step-table th {
+    background: #667eea; color: white;
+    padding: 10px 14px; font-size: 14px; text-align: center;
+  }
+  .step-table td {
+    padding: 10px 14px; text-align: center;
+    border-bottom: 1px solid #e8ecff;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 14px;
+  }
+  .step-table tr:nth-child(even) td { background: #f5f7ff; }
+
+  /* PATTERN VISUAL */
+  .pattern-demo {
+    display: inline-block;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 15px;
+    line-height: 2;
+    color: #764ba2;
+    font-weight: 700;
+    letter-spacing: 4px;
+  }
+
+  /* CLOCK VISUAL */
+  .clock-visual {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+  }
+  .clock-unit {
+    text-align: center;
+    padding: 16px 20px;
+    border-radius: 16px;
+    font-weight: 800;
+    min-width: 100px;
+  }
+  .clock-unit .num { font-family: 'Fredoka One', cursive; font-size: 36px; }
+  .clock-unit .lbl { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
+
+  /* HIGHLIGHT BOX */
+  .highlight {
+    background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+    border-left: 5px solid var(--accent);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .highlight.danger {
+    background: linear-gradient(135deg, #ffe0e0, #ffd6d6);
+    border-left-color: var(--outer);
+  }
+
+  /* QUIZ SECTION */
+  .quiz-card {
+    background: white;
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+  .quiz-q {
+    font-weight: 800;
+    font-size: 17px;
+    margin-bottom: 16px;
+    color: #2d3436;
+  }
+  .quiz-q span {
+    background: #667eea;
+    color: white;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-right: 8px;
+  }
+  .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+  .quiz-opt {
+    background: var(--bg);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 12px 18px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.2s;
+    text-align: left;
+    font-family: 'Nunito', sans-serif;
+  }
+  .quiz-opt:hover { border-color: #667eea; background: #eef0ff; }
+  .quiz-opt.correct { background: #d4f8e8; border-color: #00b894; color: #00b894; }
+  .quiz-opt.wrong { background: #ffe8e8; border-color: #ff6b6b; color: #d63031; }
+  .quiz-feedback { margin-top: 12px; font-weight: 700; font-size: 15px; display: none; }
+  .quiz-feedback.show { display: block; }
+  .quiz-score-bar {
+    background: var(--bg);
+    border-radius: 30px;
+    padding: 20px 28px;
+    text-align: center;
+    margin-bottom: 24px;
+    font-size: 18px;
+    font-weight: 800;
+    color: #667eea;
+  }
+  .quiz-score-bar span { font-family: 'Fredoka One', cursive; font-size: 36px; display: block; }
+
+  /* CODING PROBLEMS */
+  .prob-card {
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .prob-header {
+    padding: 18px 24px;
+    color: white;
+    font-family: 'Fredoka One', cursive;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .prob-body { background: white; padding: 24px; }
+  .prob-body p { font-size: 15px; margin-bottom: 10px; line-height: 1.7; }
+  .prob-label { font-weight: 800; font-size: 13px; text-transform: uppercase; color: var(--muted); margin: 14px 0 6px; letter-spacing: 1px; }
+  .hint-btn {
+    background: #ffd93d;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 20px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.2s;
+  }
+  .hint-btn:hover { transform: scale(1.05); }
+  .hint-text { display: none; background: #fff9e0; border-radius: 10px; padding: 12px 16px; margin-top: 10px; font-size: 14px; font-weight: 600; }
+  .answer-btn {
+    background: #a29bfe;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 20px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 8px;
+    margin-left: 8px;
+    color: white;
+    transition: all 0.2s;
+  }
+  .answer-btn:hover { transform: scale(1.05); }
+  .answer-modal {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+  }
+  .answer-modal.show { display: flex; }
+  .answer-modal-inner {
+    background: white;
+    border-radius: 20px;
+    padding: 32px;
+    max-width: 560px;
+    width: 90%;
+    position: relative;
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+  .answer-modal-inner h3 { font-family: 'Fredoka One', cursive; font-size: 22px; margin-bottom: 14px; color: #764ba2; }
+  .close-modal {
+    position: absolute; top: 16px; right: 20px;
+    background: none; border: none;
+    font-size: 24px; cursor: pointer; color: var(--muted);
+  }
+  .pw-screen {
+    text-align: center;
+  }
+  .pw-input {
+    padding: 10px 18px;
+    border-radius: 12px;
+    border: 2px solid #a29bfe;
+    font-size: 16px;
+    font-family: 'Nunito', sans-serif;
+    margin: 12px 0;
+    width: 200px;
+    text-align: center;
+  }
+  .pw-submit {
+    display: block;
+    margin: 0 auto;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 28px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+  .pw-error { color: #d63031; font-weight: 700; margin-top: 8px; display: none; }
+
+  /* LEVEL COLORS */
+  .lv1 { background: linear-gradient(135deg, #55efc4, #00b894); }
+  .lv2 { background: linear-gradient(135deg, #4ecdc4, #00cec9); }
+  .lv3 { background: linear-gradient(135deg, #ffd93d, #fdcb6e); color: #333; }
+  .lv4 { background: linear-gradient(135deg, #fd79a8, #e84393); }
+  .lv5 { background: linear-gradient(135deg, #a29bfe, #6c5ce7); }
+  .lv3 .prob-header { color: #333 !important; }
+
+  /* FLOWCHART */
+  .flowchart {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 20px;
+  }
+  .fc-box {
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 14px;
+    font-family: 'Source Code Pro', monospace;
+    text-align: center;
+    min-width: 150px;
+  }
+  .fc-start { background: #fd79a8; color: white; border-radius: 30px; }
+  .fc-cond { background: #4ecdc4; color: white; transform: rotate(0deg); clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); padding: 20px 40px; min-width: 180px; }
+  .fc-action { background: #ffd93d; color: #333; }
+  .fc-print { background: #a29bfe; color: white; }
+  .fc-arrow { font-size: 20px; color: var(--muted); }
+  .fc-row { display: flex; align-items: center; gap: 16px; }
+  .fc-label { font-size: 12px; font-weight: 800; color: var(--muted); }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 42px; }
+    .card { padding: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Python II · Lesson 2</div>
+  <span class="loop-emoji">🔄</span>
+  <h1>Nested Loops</h1>
+  <p>A loop inside a loop — like a clock inside a clock!</p>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('learn')">📖 Learn</button>
+  <button class="tab-btn" onclick="showTab('examples')">💡 Examples</button>
+  <button class="tab-btn" onclick="showTab('patterns')">🎨 Patterns</button>
+  <button class="tab-btn" onclick="showTab('quiz')">🧩 Quiz</button>
+  <button class="tab-btn" onclick="showTab('code')">💻 Coding</button>
+</div>
+
+<!-- ======= LEARN ======= -->
+<div id="tab-learn" class="section active">
+
+  <!-- What is nested loop -->
+  <div class="card">
+    <div class="card-title">🤔 What is a Nested Loop?</div>
+    <p style="font-size:15px; line-height:1.8; margin-bottom:16px;">
+      A <strong>nested loop</strong> is a loop that is <strong>placed inside another loop</strong>. Any loop type can be nested inside another type.
+    </p>
+    <div class="loop-visual">
+      <span class="loop-label">Outer Loop (runs first)</span>
+      <div class="code-block">
+        <span class="c-outer">for i in range(3):</span>
+      </div>
+      <div class="inner-box">
+        <span class="loop-label">Inner Loop (runs inside)</span>
+        <div class="code-block">
+          <span class="c-inner">&nbsp;&nbsp;&nbsp;&nbsp;for j in range(2):</span><br>
+          <span class="c-print">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print("i=",i,"j=",j)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Steps of Execution -->
+  <div class="card">
+    <div class="card-title">📋 How It Runs — Step by Step</div>
+    <div style="display:flex; gap:16px; flex-wrap:wrap; margin-bottom:16px;">
+      <div style="flex:1; min-width:200px;">
+        <div class="rule-item">
+          <div class="rule-num">1</div>
+          <div><strong>i = 0</strong>. The inner loop runs <strong>twice</strong>: j=0, then j=1.</div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-num">2</div>
+          <div><strong>i = 1</strong>. The inner loop runs <strong>twice</strong> again: j=0, then j=1.</div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-num">3</div>
+          <div><strong>i = 2</strong>. The inner loop runs <strong>twice</strong> again: j=0, then j=1.</div>
+        </div>
+      </div>
+      <div style="flex:1; min-width:180px;">
+        <table class="step-table">
+          <tr><th>Step</th><th>i</th><th>j</th></tr>
+          <tr><td>Step 1</td><td>0</td><td>0</td></tr>
+          <tr><td></td><td>0</td><td>1</td></tr>
+          <tr><td>Step 2</td><td>1</td><td>0</td></tr>
+          <tr><td></td><td>1</td><td>1</td></tr>
+          <tr><td>Step 3</td><td>2</td><td>0</td></tr>
+          <tr><td></td><td>2</td><td>1</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="highlight">
+      ✅ The outer loop ran <strong>3 times</strong>. The inner loop ran <strong>6 times total</strong>!
+    </div>
+  </div>
+
+  <!-- Rules -->
+  <div class="card">
+    <div class="card-title">📌 Important Rules</div>
+    <div class="rule-item"><div class="rule-num">1</div><div>The inner loop must be <strong>completely inside</strong> the outer loop.</div></div>
+    <div class="rule-item"><div class="rule-num">2</div><div>You <strong>cannot use the same variable</strong> (like i) for both loops.</div></div>
+    <div class="rule-item"><div class="rule-num">3</div><div>The loop that <strong>starts last</strong> must <strong>finish first</strong>.</div></div>
+    <div class="rule-item"><div class="rule-num">4</div><div>The inner loop does <strong>all its repetitions</strong> for each step of the outer loop.</div></div>
+    <div class="highlight danger">
+      ⚠️ <strong>Indentation is VERY important!</strong> It tells Python which code belongs to which loop.
+    </div>
+  </div>
+
+</div>
+
+<!-- ======= EXAMPLES ======= -->
+<div id="tab-examples" class="section">
+
+  <!-- While + For -->
+  <div class="card">
+    <div class="card-title">⚡ While + For (Mixed Loops)</div>
+    <p style="font-size:15px; margin-bottom:14px;">A <strong>while loop</strong> outside, a <strong>for loop</strong> inside.</p>
+    <div class="code-block">
+      <span class="c-kw">a</span> = <span class="c-num">4</span><br>
+      <span class="c-outer">while a &lt;= 12:</span><br>
+      <span class="c-inner">&nbsp;&nbsp;&nbsp;&nbsp;for i in range(3):</span><br>
+      <span class="c-print">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print("a=", a, "i=", i)</span><br>
+      <span class="c-kw">&nbsp;&nbsp;&nbsp;&nbsp;a = a + 3</span>
+    </div>
+    <div class="output-box">
+      a= 4 i= 0<br>a= 4 i= 1<br>a= 4 i= 2<br>
+      a= 7 i= 0<br>a= 7 i= 1<br>a= 7 i= 2<br>
+      a= 10 i= 0<br>a= 10 i= 1<br>a= 10 i= 2
+    </div>
+  </div>
+
+  <!-- Flowchart -->
+  <div class="card">
+    <div class="card-title">📊 Flowchart</div>
+    <div class="flowchart">
+      <div class="fc-box fc-action">a = 4</div>
+      <div class="fc-arrow">⬇</div>
+      <div style="display:flex; align-items:center; gap:20px;">
+        <div>
+          <div class="fc-box" style="background:#4ecdc4;color:white;clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%);padding:24px 40px;font-size:14px;">a &lt;= 12?</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:center;">
+          <span class="fc-label" style="color:#00b894;">True ▶</span>
+          <div class="fc-box fc-action">i = 0</div>
+          <div class="fc-arrow">⬇</div>
+          <div class="fc-box" style="background:#fd79a8;color:white;clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%);padding:20px 36px;font-size:13px;">i &lt; 3?</div>
+          <div class="fc-arrow">⬇ True</div>
+          <div class="fc-box fc-print">print(a, i)</div>
+          <div class="fc-arrow">⬇</div>
+          <div class="fc-box fc-action">i = i + 1</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:center;">
+          <span class="fc-label" style="color:#d63031;">False ▼</span>
+          <div class="fc-box fc-action" style="background:#636e72;color:white;">END</div>
+        </div>
+      </div>
+      <div class="fc-arrow">⬇ (False from i&lt;3)</div>
+      <div class="fc-box fc-action">a = a + 3</div>
+    </div>
+  </div>
+
+  <!-- Digital Clock -->
+  <div class="card">
+    <div class="card-title">🕐 Real Life Example: Digital Clock</div>
+    <p style="font-size:15px; margin-bottom:16px;">A digital clock uses <strong>3 nested loops</strong>!</p>
+    <div class="clock-visual">
+      <div class="clock-unit" style="background:#ff6b6b; color:white;">
+        <div class="num">24</div>
+        <div class="lbl">Hours</div>
+        <div style="font-size:12px; margin-top:6px;">Outer Loop</div>
+      </div>
+      <div style="font-family:'Fredoka One';font-size:40px;color:#667eea;align-self:center;">:</div>
+      <div class="clock-unit" style="background:#4ecdc4; color:white;">
+        <div class="num">60</div>
+        <div class="lbl">Minutes</div>
+        <div style="font-size:12px; margin-top:6px;">Middle Loop</div>
+      </div>
+      <div style="font-family:'Fredoka One';font-size:40px;color:#667eea;align-self:center;">:</div>
+      <div class="clock-unit" style="background:#a29bfe; color:white;">
+        <div class="num">60</div>
+        <div class="lbl">Seconds</div>
+        <div style="font-size:12px; margin-top:6px;">Inner Loop</div>
+      </div>
+    </div>
+    <div class="code-block">
+      <span class="c-outer">for hour in range(24):</span><br>
+      <span class="c-inner">&nbsp;&nbsp;&nbsp;&nbsp;for min in range(60):</span><br>
+      <span style="color:#a29bfe;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;for sec in range(60):</span><br>
+      <span class="c-print">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(hour,":",min,":",sec)</span>
+    </div>
+    <div class="output-box">0:0:0<br>0:0:1<br>0:0:2<br>....<br>23:59:59</div>
+  </div>
+
+  <!-- Student Grades -->
+  <div class="card">
+    <div class="card-title">📚 Example: Student Grades</div>
+    <p style="font-size:15px; margin-bottom:14px;">A teacher has <strong>20 students</strong>. Each student has <strong>3 grades</strong>. We use nested loops!</p>
+    <div class="code-block">
+      <span class="c-outer">for student in range(20):</span><br>
+      <span class="c-kw">&nbsp;&nbsp;&nbsp;&nbsp;name = input("Student name: ")</span><br>
+      <span class="c-kw">&nbsp;&nbsp;&nbsp;&nbsp;sumGrades = 0</span><br>
+      <span class="c-inner">&nbsp;&nbsp;&nbsp;&nbsp;for gr in range(3):</span><br>
+      <span class="c-kw">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;grade = int(input("Grade: "))</span><br>
+      <span class="c-kw">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sumGrades = sumGrades + grade</span><br>
+      <span class="c-kw">&nbsp;&nbsp;&nbsp;&nbsp;finalGrade = sumGrades / 3</span><br>
+      <span class="c-print">&nbsp;&nbsp;&nbsp;&nbsp;print("Final grade of", name, "is", finalGrade)</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- ======= PATTERNS ======= -->
+<div id="tab-patterns" class="section">
+
+  <div class="card">
+    <div class="card-title">🎨 Printing Patterns</div>
+    <p style="font-size:15px; margin-bottom:16px;">The <strong>outer loop</strong> = rows &nbsp;|&nbsp; The <strong>inner loop</strong> = columns</p>
+
+    <!-- Pattern 1 -->
+    <div style="display:flex; gap:20px; flex-wrap:wrap; margin-bottom:20px;">
+      <div style="flex:1; min-width:200px;">
+        <div class="prob-label">Code</div>
+        <div class="code-block">
+          <span class="c-outer">for num in range(6):</span><br>
+          <span class="c-inner">&nbsp;&nbsp;&nbsp;&nbsp;for j in range(num):</span><br>
+          <span class="c-print">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(num, end="")</span><br>
+          <span class="c-kw">&nbsp;&nbsp;&nbsp;&nbsp;print("")</span>
+        </div>
+      </div>
+      <div style="flex:1; min-width:140px; display:flex; flex-direction:column; justify-content:center;">
+        <div class="prob-label">Output</div>
+        <div class="output-box">
+          <div class="pattern-demo">1<br>2 2<br>3 3 3<br>4 4 4 4<br>5 5 5 5 5</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pattern 2 -->
+    <div style="display:flex; gap:20px; flex-wrap:wrap; margin-bottom:20px;">
+      <div style="flex:1; min-width:200px;">
+        <div class="prob-label">Code (different pattern)</div>
+        <div class="code-block">
+          <span class="c-outer">for num in range(1, 6):</span><br>
+          <span class="c-inner">&nbsp;&nbsp;&nbsp;&nbsp;for j in range(1, num+1):</span><br>
+          <span class="c-print">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(j, end="")</span><br>
+          <span class="c-kw">&nbsp;&nbsp;&nbsp;&nbsp;print("")</span>
+        </div>
+      </div>
+      <div style="flex:1; min-width:140px; display:flex; flex-direction:column; justify-content:center;">
+        <div class="prob-label">Output</div>
+        <div class="output-box">
+          <div class="pattern-demo">1<br>1 2<br>1 2 3<br>1 2 3 4<br>1 2 3 4 5</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Star Pyramid -->
+    <div style="display:flex; gap:20px; flex-wrap:wrap; margin-bottom:20px;">
+      <div style="flex:1; min-width:200px;">
+        <div class="prob-label">⭐ Star Pyramid</div>
+        <div class="code-block">
+          <span class="c-outer">for i in range(0, 5):</span><br>
+          <span class="c-inner">&nbsp;&nbsp;&nbsp;&nbsp;for j in range(0, i+1):</span><br>
+          <span class="c-print">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print("*", end="")</span><br>
+          <span class="c-kw">&nbsp;&nbsp;&nbsp;&nbsp;print()</span>
+        </div>
+      </div>
+      <div style="flex:1; min-width:140px; display:flex; flex-direction:column; justify-content:center;">
+        <div class="output-box">
+          <div class="pattern-demo" style="color:#ffd93d;">*<br>* *<br>* * *<br>* * * *<br>* * * * *</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Triangle -->
+    <div style="display:flex; gap:20px; flex-wrap:wrap;">
+      <div style="flex:1; min-width:200px;">
+        <div class="prob-label">🔺 Full Triangle (Up + Down)</div>
+        <div class="code-block" style="font-size:12px;">
+          <span class="c-outer">for i in range(6):</span><br>
+          <span class="c-inner">&nbsp;&nbsp;&nbsp;&nbsp;for j in range(i):</span><br>
+          <span class="c-print">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print("*", end="")</span><br>
+          <span class="c-kw">&nbsp;&nbsp;&nbsp;&nbsp;print()</span><br><br>
+          <span class="c-outer">for i in range(6, 0, -1):</span><br>
+          <span class="c-inner">&nbsp;&nbsp;&nbsp;&nbsp;for j in range(i):</span><br>
+          <span class="c-print">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print("*", end="")</span><br>
+          <span class="c-kw">&nbsp;&nbsp;&nbsp;&nbsp;print()</span>
+        </div>
+      </div>
+      <div style="flex:1; min-width:140px; display:flex; flex-direction:column; justify-content:center;">
+        <div class="output-box">
+          <div class="pattern-demo" style="color:#55efc4; font-size:13px;">*<br>* *<br>* * *<br>* * * *<br>* * * * *<br>* * * * * *<br>* * * * *<br>* * * *<br>* * *<br>* *<br>*</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ======= QUIZ ======= -->
+<div id="tab-quiz" class="section">
+  <div class="quiz-score-bar">
+    Score: <span id="scoreDisplay">0 / 5</span>
+  </div>
+  <div id="quizContainer"></div>
+</div>
+
+<!-- ======= CODING PROBLEMS ======= -->
+<div id="tab-code" class="section">
+
+  <!-- Level 1 -->
+  <div class="prob-card">
+    <div class="prob-header lv1">⭐ Level 1 — Very Easy</div>
+    <div class="prob-body">
+      <p>Print all pairs of numbers using two for loops. The first loop goes from 0 to 2. The second loop goes from 0 to 1.</p>
+      <div class="prob-label">Expected Output</div>
+      <div class="output-box">i=0 j=0<br>i=0 j=1<br>i=1 j=0<br>i=1 j=1<br>i=2 j=0<br>i=2 j=1</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+        <button class="hint-btn" onclick="toggleHint('h1')">💡 Hint</button>
+        <button class="answer-btn" onclick="openAnswer('a1')">🔑 Answer</button>
+      </div>
+      <div class="hint-text" id="h1">Use <code>for i in range(3)</code> and inside use <code>for j in range(2)</code></div>
+    </div>
+  </div>
+
+  <!-- Level 2 -->
+  <div class="prob-card">
+    <div class="prob-header lv2">⭐⭐ Level 2 — Easy</div>
+    <div class="prob-body">
+      <p>Print a multiplication table for the number 3, from 3×1 to 3×10.</p>
+      <div class="prob-label">Expected Output</div>
+      <div class="output-box">3 * 1 = 3<br>3 * 2 = 6<br>...<br>3 * 10 = 30</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+        <button class="hint-btn" onclick="toggleHint('h2')">💡 Hint</button>
+        <button class="answer-btn" onclick="openAnswer('a2')">🔑 Answer</button>
+      </div>
+      <div class="hint-text" id="h2">Ask the user for a number, then use a for loop with <code>range(1, 11)</code></div>
+    </div>
+  </div>
+
+  <!-- Level 3 -->
+  <div class="prob-card">
+    <div class="prob-header lv3">⭐⭐⭐ Level 3 — Medium</div>
+    <div class="prob-body">
+      <p>Print this number pattern using nested loops:</p>
+      <div class="output-box"><div class="pattern-demo" style="color:#ffd93d;">1<br>1 2<br>1 2 3<br>1 2 3 4<br>1 2 3 4 5</div></div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+        <button class="hint-btn" onclick="toggleHint('h3')">💡 Hint</button>
+        <button class="answer-btn" onclick="openAnswer('a3')">🔑 Answer</button>
+      </div>
+      <div class="hint-text" id="h3">Outer loop: <code>range(1, 6)</code>. Inner loop: <code>range(1, num+1)</code>. Use <code>end=""</code> to print on same line.</div>
+    </div>
+  </div>
+
+  <!-- Level 4 -->
+  <div class="prob-card">
+    <div class="prob-header lv4">⭐⭐⭐⭐ Level 4 — Hard</div>
+    <div class="prob-body">
+      <p>A teacher has 3 students. Each student has 2 test scores. Calculate and print the average score for each student.</p>
+      <div class="prob-label">Example Input / Output</div>
+      <div class="output-box">Student name: Alice<br>Score: 80<br>Score: 90<br>Average of Alice is 85.0<br>Student name: Bob<br>...</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+        <button class="hint-btn" onclick="toggleHint('h4')">💡 Hint</button>
+        <button class="answer-btn" onclick="openAnswer('a4')">🔑 Answer</button>
+      </div>
+      <div class="hint-text" id="h4">Use <code>for student in range(3)</code> as outer loop. Use <code>for s in range(2)</code> as inner loop to get 2 scores. Sum them and divide by 2.</div>
+    </div>
+  </div>
+
+  <!-- Level 5 -->
+  <div class="prob-card">
+    <div class="prob-header lv5">⭐⭐⭐⭐⭐ Level 5 — Challenge</div>
+    <div class="prob-body">
+      <p>Print a star pyramid that goes UP then DOWN (like a diamond without the middle gap):</p>
+      <div class="output-box"><div class="pattern-demo" style="color:#a29bfe;">*<br>* *<br>* * *<br>* * * *<br>* * * * *<br>* * * *<br>* * *<br>* *<br>*</div></div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+        <button class="hint-btn" onclick="toggleHint('h5')">💡 Hint</button>
+        <button class="answer-btn" onclick="openAnswer('a5')">🔑 Answer</button>
+      </div>
+      <div class="hint-text" id="h5">Use two sets of nested loops. First goes up: <code>range(1,6)</code>. Second goes down: <code>range(4,0,-1)</code>.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ANSWER MODAL -->
+<div class="answer-modal" id="answerModal">
+  <div class="answer-modal-inner">
+    <button class="close-modal" onclick="closeAnswer()">✕</button>
+    <div class="pw-screen" id="pwScreen">
+      <div style="font-size:40px; margin-bottom:8px;">🔐</div>
+      <div style="font-family:'Fredoka One';font-size:22px;margin-bottom:4px;">Password Required</div>
+      <div style="color:var(--muted);font-size:14px;margin-bottom:12px;">Enter the answer password</div>
+      <input type="password" class="pw-input" id="pwInput" placeholder="Password" onkeypress="if(event.key==='Enter')checkPW()">
+      <button class="pw-submit" onclick="checkPW()">Unlock 🔓</button>
+      <div class="pw-error" id="pwError">❌ Wrong password! Try again.</div>
+    </div>
+    <div id="answerContent" style="display:none;">
+      <h3 id="answerTitle">Answer</h3>
+      <div class="code-block" id="answerCode"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// TABS
+function showTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// HINTS
+function toggleHint(id) {
+  const el = document.getElementById(id);
+  el.style.display = el.style.display === 'block' ? 'none' : 'block';
+}
+
+// ANSWERS
+const answers = {
+  a1: {
+    title: "Level 1 Answer",
+    code: `for i in range(3):\n    for j in range(2):\n        print("i=", i, "j=", j)`
+  },
+  a2: {
+    title: "Level 2 Answer",
+    code: `num = int(input("Enter a number: "))\nfor i in range(1, 11):\n    print(num, "*", i, "=", num * i)`
+  },
+  a3: {
+    title: "Level 3 Answer",
+    code: `for num in range(1, 6):\n    for j in range(1, num + 1):\n        print(j, end="")\n    print("")`
+  },
+  a4: {
+    title: "Level 4 Answer",
+    code: `for student in range(3):\n    name = input("Student name: ")\n    total = 0\n    for s in range(2):\n        score = int(input("Score: "))\n        total = total + score\n    average = total / 2\n    print("Average of", name, "is", average)`
+  },
+  a5: {
+    title: "Level 5 Answer",
+    code: `# Going UP\nfor i in range(1, 6):\n    for j in range(i):\n        print("*", end="")\n    print()\n\n# Going DOWN\nfor i in range(4, 0, -1):\n    for j in range(i):\n        print("*", end="")\n    print()`
+  }
+};
+
+let currentAnswer = null;
+let unlocked = false;
+
+function openAnswer(id) {
+  currentAnswer = id;
+  document.getElementById('answerModal').classList.add('show');
+  if (unlocked) {
+    showAnswerContent(id);
+  } else {
+    document.getElementById('pwScreen').style.display = 'block';
+    document.getElementById('answerContent').style.display = 'none';
+    document.getElementById('pwInput').value = '';
+    document.getElementById('pwError').style.display = 'none';
+  }
+}
+
+function closeAnswer() {
+  document.getElementById('answerModal').classList.remove('show');
+}
+
+function checkPW() {
+  const pw = document.getElementById('pwInput').value;
+  if (pw === 'csa1') {
+    unlocked = true;
+    showAnswerContent(currentAnswer);
+  } else {
+    document.getElementById('pwError').style.display = 'block';
+  }
+}
+
+function showAnswerContent(id) {
+  document.getElementById('pwScreen').style.display = 'none';
+  document.getElementById('answerContent').style.display = 'block';
+  document.getElementById('answerTitle').textContent = answers[id].title;
+  document.getElementById('answerCode').textContent = answers[id].code;
+}
+
+// QUIZ
+const quizData = [
+  {
+    q: "What is a nested loop?",
+    opts: ["A loop that never stops", "A loop inside another loop", "A loop that counts backwards", "A loop with no body"],
+    ans: 1,
+    explain: "✅ A nested loop is a loop placed INSIDE another loop!"
+  },
+  {
+    q: "In a nested loop, the inner loop runs...",
+    opts: ["Once total", "Only when i = 0", "All its repetitions for EACH step of the outer loop", "After the outer loop ends"],
+    ans: 2,
+    explain: "✅ The inner loop completes ALL its repetitions for every single step of the outer loop!"
+  },
+  {
+    q: "What is very important in nested loops?",
+    opts: ["Using large numbers", "Indentation", "Printing every line", "Using only while loops"],
+    ans: 1,
+    explain: "✅ Indentation tells Python which code belongs to which loop!"
+  },
+  {
+    q: "Can you use the same variable (like i) for both outer and inner loops?",
+    opts: ["Yes, always", "No, you cannot", "Only sometimes", "Only in while loops"],
+    ans: 1,
+    explain: "✅ No! You must use different variables for each nested loop."
+  },
+  {
+    q: "If the outer loop runs 3 times and the inner loop runs 2 times, how many total prints happen?",
+    opts: ["2", "3", "5", "6"],
+    ans: 3,
+    explain: "✅ 3 × 2 = 6 total prints! The inner runs 2 times for each of the 3 outer steps."
+  }
+];
+
+let score = 0;
+let answered = [];
+
+function buildQuiz() {
+  const container = document.getElementById('quizContainer');
+  quizData.forEach((q, qi) => {
+    const card = document.createElement('div');
+    card.className = 'quiz-card';
+    card.innerHTML = `
+      <div class="quiz-q"><span>Q${qi+1}</span>${q.q}</div>
+      <div class="quiz-options">
+        ${q.opts.map((o, oi) => `<button class="quiz-opt" onclick="selectOpt(${qi},${oi})" id="opt-${qi}-${oi}">${o}</button>`).join('')}
+      </div>
+      <div class="quiz-feedback" id="fb-${qi}"></div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function selectOpt(qi, oi) {
+  if (answered.includes(qi)) return;
+  answered.push(qi);
+  const correct = quizData[qi].ans;
+  const fb = document.getElementById('fb-' + qi);
+  for (let i = 0; i < quizData[qi].opts.length; i++) {
+    const btn = document.getElementById(`opt-${qi}-${i}`);
+    if (i === correct) btn.classList.add('correct');
+    else if (i === oi && oi !== correct) btn.classList.add('wrong');
+    btn.style.pointerEvents = 'none';
+  }
+  if (oi === correct) {
+    score++;
+    fb.textContent = quizData[qi].explain;
+    fb.style.color = '#00b894';
+  } else {
+    fb.textContent = "❌ Not quite. " + quizData[qi].explain;
+    fb.style.color = '#d63031';
+  }
+  fb.classList.add('show');
+  document.getElementById('scoreDisplay').textContent = score + ' / ' + quizData.length;
+}
+
+buildQuiz();
+</script>
+</body>
+</html>

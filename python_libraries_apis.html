@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python Libraries & APIs – Visual Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07090f;
+  --surface:#0e1117;
+  --card:#131820;
+  --card2:#181f2a;
+  --border:rgba(255,255,255,.07);
+  --teal:#00d4aa;
+  --blue:#3d9dff;
+  --orange:#ff8c42;
+  --pink:#ff4d8d;
+  --yellow:#f5c842;
+  --purple:#9b6dff;
+  --green:#39e07a;
+  --white:#eef0f7;
+  --muted:#6b7591;
+  --muted2:#9099b0;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--white);
+  overflow-x:hidden;
+}
+
+/* === ANIMATED BG === */
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 20%, rgba(0,212,170,.06) 0%,transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 80%, rgba(61,157,255,.06) 0%,transparent 60%);
+  pointer-events:none;
+}
+
+/* === HERO === */
+.hero{
+  position:relative;z-index:1;
+  padding:80px 24px 60px;
+  text-align:center;
+  border-bottom:1px solid var(--border);
+  overflow:hidden;
+}
+.hero::after{
+  content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:500px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--teal),transparent);
+}
+.lesson-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid rgba(0,212,170,.3);
+  background:rgba(0,212,170,.06);
+  color:var(--teal);
+  font-family:'Syne',sans-serif;font-size:.72rem;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;
+  padding:6px 18px;border-radius:40px;margin-bottom:24px;
+}
+.hero h1{
+  font-family:'Syne',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);font-weight:800;
+  line-height:1;letter-spacing:-1px;
+  background:linear-gradient(135deg,var(--teal) 0%,var(--blue) 40%,var(--purple) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:12px;
+}
+.hero-sub{color:var(--muted2);font-size:1rem;font-weight:300;}
+
+/* === NAV === */
+.nav{
+  position:sticky;top:0;z-index:100;
+  display:flex;justify-content:center;gap:6px;flex-wrap:wrap;
+  padding:14px 20px;
+  background:rgba(7,9,15,.88);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.nav-btn{
+  font-family:'Syne',sans-serif;font-weight:600;font-size:.8rem;
+  padding:8px 22px;border-radius:40px;cursor:pointer;
+  background:transparent;border:1px solid var(--border);
+  color:var(--muted);transition:all .2s;
+}
+.nav-btn:hover{border-color:rgba(0,212,170,.4);color:var(--teal);}
+.nav-btn.active{background:var(--teal);border-color:var(--teal);color:#000;}
+
+/* === WRAP === */
+.wrap{max-width:960px;margin:0 auto;padding:40px 20px 80px;position:relative;z-index:1;}
+.tab{display:none;}.tab.active{display:block;}
+
+/* === SECTION HEADER === */
+.sec{
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:20px;margin-top:8px;
+}
+.sec-num{
+  font-family:'JetBrains Mono',monospace;font-size:.65rem;font-weight:600;
+  background:var(--teal);color:#000;padding:3px 10px;border-radius:20px;
+  letter-spacing:1px;flex-shrink:0;
+}
+.sec-title{
+  font-family:'Syne',sans-serif;font-size:.72rem;font-weight:700;
+  letter-spacing:3px;text-transform:uppercase;color:var(--muted);
+}
+.pg-badge{
+  margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:.65rem;
+  color:var(--muted);border:1px solid var(--border);padding:2px 10px;border-radius:20px;
+  flex-shrink:0;
+}
+
+/* === CONCEPT CARDS === */
+.ccard{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:20px;padding:28px;margin-bottom:20px;
+  position:relative;overflow:hidden;
+}
+.ccard::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+}
+.ccard.teal::before{background:linear-gradient(90deg,var(--teal),var(--blue));}
+.ccard.orange::before{background:linear-gradient(90deg,var(--orange),var(--yellow));}
+.ccard.purple::before{background:linear-gradient(90deg,var(--purple),var(--pink));}
+.ccard.blue::before{background:linear-gradient(90deg,var(--blue),var(--teal));}
+.ccard.green::before{background:linear-gradient(90deg,var(--green),var(--teal));}
+
+/* === CODE BLOCK === */
+.code{
+  background:#070a10;border:1px solid rgba(255,255,255,.06);
+  border-radius:12px;padding:18px 20px;
+  font-family:'JetBrains Mono',monospace;font-size:.82rem;line-height:1.9;
+  overflow-x:auto;position:relative;
+}
+.kw{color:#c678dd;}.fn{color:#61afef;}.str{color:#98c379;}
+.cmt{color:#4b5363;font-style:italic;}.num{color:#d19a66;}
+.imp{color:var(--teal);}
+
+/* === ANALOGY BOX: API = Restaurant === */
+.restaurant-grid{
+  display:grid;grid-template-columns:1fr auto 1fr auto 1fr;
+  gap:0;align-items:center;margin:8px 0;
+}
+.rbox{
+  background:var(--card2);border-radius:14px;padding:18px 14px;
+  text-align:center;border:1px solid var(--border);
+}
+.rbox .icon{font-size:2rem;display:block;margin-bottom:8px;}
+.rbox .label{font-family:'Syne',sans-serif;font-weight:700;font-size:.82rem;color:var(--white);}
+.rbox .sub{font-size:.72rem;color:var(--muted);margin-top:4px;}
+.rarrow{text-align:center;color:var(--teal);font-size:1.4rem;padding:0 8px;}
+.rbox.hi{border-color:rgba(0,212,170,.3);background:rgba(0,212,170,.06);}
+
+/* === HTTP METHODS TABLE === */
+.methods-table{width:100%;border-collapse:collapse;margin-top:8px;}
+.methods-table th{
+  font-family:'Syne',sans-serif;font-size:.7rem;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;
+  padding:10px 16px;text-align:left;
+  background:rgba(61,157,255,.1);color:var(--blue);
+}
+.methods-table td{padding:12px 16px;font-size:.85rem;border-bottom:1px solid var(--border);}
+.methods-table tr:last-child td{border-bottom:none;}
+.methods-table tr:hover td{background:rgba(255,255,255,.02);}
+.m-badge{
+  font-family:'JetBrains Mono',monospace;font-weight:600;font-size:.78rem;
+  padding:3px 10px;border-radius:6px;
+}
+.m-get{background:rgba(57,224,122,.15);color:var(--green);}
+.m-post{background:rgba(61,157,255,.15);color:var(--blue);}
+.m-put{background:rgba(245,200,66,.15);color:var(--yellow);}
+.m-del{background:rgba(255,77,141,.15);color:var(--pink);}
+
+/* === JSON KEY-VALUE === */
+.json-visual{
+  background:#070a10;border-radius:14px;padding:24px;
+  border:1px solid rgba(0,212,170,.15);
+  font-family:'JetBrains Mono',monospace;font-size:.88rem;line-height:2;
+  position:relative;
+}
+.json-brace{color:var(--muted2);}
+.json-key{color:var(--orange);}
+.json-val-str{color:var(--green);}
+.json-val-num{color:var(--blue);}
+.json-pair{
+  display:flex;align-items:center;gap:8px;margin:2px 0;
+}
+.kv-arrow{font-size:.7rem;color:var(--muted);flex-shrink:0;}
+
+/* === RESPONSE CODES === */
+.rc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:8px;}
+.rc-box{
+  border-radius:12px;padding:14px 16px;
+  display:flex;align-items:center;gap:12px;
+}
+.rc-box.ok{background:rgba(57,224,122,.08);border:1px solid rgba(57,224,122,.25);}
+.rc-box.created{background:rgba(0,212,170,.08);border:1px solid rgba(0,212,170,.25);}
+.rc-box.nf{background:rgba(245,200,66,.08);border:1px solid rgba(245,200,66,.25);}
+.rc-box.err{background:rgba(255,77,141,.08);border:1px solid rgba(255,77,141,.25);}
+.rc-code{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:1.1rem;}
+.rc-box.ok .rc-code{color:var(--green);}
+.rc-box.created .rc-code{color:var(--teal);}
+.rc-box.nf .rc-code{color:var(--yellow);}
+.rc-box.err .rc-code{color:var(--pink);}
+.rc-desc{font-size:.8rem;color:var(--muted2);}
+
+/* === FLOW DIAGRAM === */
+.flow-row{
+  display:flex;align-items:center;gap:0;
+  justify-content:center;flex-wrap:wrap;
+  margin:8px 0;
+}
+.fbox{
+  background:var(--card2);border:1px solid var(--border);
+  border-radius:12px;padding:14px 18px;text-align:center;
+  min-width:100px;flex:1;max-width:180px;
+}
+.fbox .fi{font-size:1.6rem;display:block;margin-bottom:4px;}
+.fbox .fl{font-family:'Syne',sans-serif;font-weight:700;font-size:.78rem;color:var(--white);}
+.fbox .fs{font-size:.68rem;color:var(--muted);margin-top:3px;font-family:'JetBrains Mono',monospace;}
+.fbox.hi{border-color:rgba(0,212,170,.4);background:rgba(0,212,170,.07);}
+.farrow{color:var(--teal);font-size:1.2rem;padding:0 6px;flex-shrink:0;}
+
+/* === LIBRARY INSTALL STEPS === */
+.steps{counter-reset:steps;display:flex;flex-direction:column;gap:12px;margin-top:8px;}
+.step{
+  display:flex;align-items:flex-start;gap:16px;
+  background:var(--card2);border-radius:12px;padding:14px 18px;
+  border:1px solid var(--border);
+  counter-increment:steps;
+}
+.step::before{
+  content:counter(steps);
+  font-family:'Syne',sans-serif;font-weight:800;font-size:.8rem;
+  min-width:28px;height:28px;border-radius:50%;
+  background:var(--teal);color:#000;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;margin-top:1px;
+}
+.step-text{font-size:.88rem;color:var(--muted2);line-height:1.5;}
+.step-text code{
+  font-family:'JetBrains Mono',monospace;font-size:.82rem;
+  background:rgba(0,212,170,.1);color:var(--teal);
+  padding:1px 6px;border-radius:4px;
+}
+.step-text strong{color:var(--white);}
+
+/* === PILL TAGS === */
+.pill{
+  display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.78rem;
+  padding:4px 12px;border-radius:20px;margin:3px;font-weight:600;
+}
+.pill.tl{background:rgba(0,212,170,.12);color:var(--teal);border:1px solid rgba(0,212,170,.3);}
+.pill.or{background:rgba(255,140,66,.12);color:var(--orange);border:1px solid rgba(255,140,66,.3);}
+
+/* === INFO CHIPS === */
+.chip-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;}
+.chip{
+  display:flex;align-items:center;gap:8px;
+  background:var(--card2);border:1px solid var(--border);
+  border-radius:10px;padding:10px 14px;font-size:.82rem;flex:1;min-width:130px;
+}
+.chip-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+
+/* === QUIZ === */
+.quiz-score{
+  text-align:center;margin-bottom:24px;
+}
+.score-ring{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:90px;height:90px;border-radius:50%;
+  border:3px solid var(--teal);
+  font-family:'Syne',sans-serif;font-weight:800;font-size:1.4rem;
+  color:var(--teal);margin-bottom:8px;
+  box-shadow:0 0 30px rgba(0,212,170,.15);
+}
+.qcard{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:24px;margin-bottom:14px;
+  transition:border-color .2s;
+}
+.qcard:hover{border-color:rgba(0,212,170,.2);}
+.qn{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--teal);margin-bottom:8px;}
+.qq{font-size:.95rem;font-weight:500;margin-bottom:14px;line-height:1.5;}
+.qq code{background:rgba(0,212,170,.1);color:var(--teal);padding:2px 7px;border-radius:5px;font-family:'JetBrains Mono',monospace;font-size:.85rem;}
+.qopts{display:flex;flex-direction:column;gap:8px;}
+.qopt{
+  background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.07);
+  color:var(--muted2);font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:500;
+  padding:11px 16px;border-radius:10px;cursor:pointer;text-align:left;transition:all .18s;
+}
+.qopt:hover{border-color:var(--teal);color:var(--white);}
+.qopt.correct{background:rgba(57,224,122,.08);border-color:var(--green);color:var(--green);}
+.qopt.wrong{background:rgba(255,77,141,.06);border-color:var(--pink);color:var(--pink);}
+.qfb{display:none;margin-top:10px;padding:9px 14px;border-radius:8px;font-size:.82rem;font-weight:600;}
+.qfb.show{display:block;}
+.qfb.ok{background:rgba(57,224,122,.08);color:var(--green);}
+.qfb.no{background:rgba(255,77,141,.07);color:var(--pink);}
+.reset-btn{
+  display:block;margin:0 auto 24px;
+  background:transparent;border:1px solid rgba(0,212,170,.35);
+  color:var(--teal);font-family:'Syne',sans-serif;font-weight:700;font-size:.82rem;
+  padding:10px 28px;border-radius:40px;cursor:pointer;transition:all .2s;
+}
+.reset-btn:hover{background:var(--teal);color:#000;}
+
+/* === PROBLEMS === */
+.pcard{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:18px;padding:26px;margin-bottom:18px;
+  position:relative;overflow:hidden;
+}
+.pcard::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+}
+.lv1::before{background:linear-gradient(90deg,var(--green),#00ff88);}
+.lv2::before{background:linear-gradient(90deg,var(--teal),var(--blue));}
+.lv3::before{background:linear-gradient(90deg,var(--yellow),var(--orange));}
+.lv4::before{background:linear-gradient(90deg,var(--orange),var(--pink));}
+.lv5::before{background:linear-gradient(90deg,var(--purple),var(--pink));}
+.lv-badge{
+  font-family:'Syne',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;padding:3px 12px;border-radius:20px;
+  display:inline-block;margin-bottom:10px;
+}
+.lv1 .lv-badge{background:rgba(57,224,122,.12);color:var(--green);}
+.lv2 .lv-badge{background:rgba(0,212,170,.12);color:var(--teal);}
+.lv3 .lv-badge{background:rgba(245,200,66,.12);color:var(--yellow);}
+.lv4 .lv-badge{background:rgba(255,140,66,.12);color:var(--orange);}
+.lv5 .lv-badge{background:rgba(155,109,255,.12);color:var(--purple);}
+.pcard h3{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:8px;}
+.pcard p{font-size:.87rem;color:var(--muted2);margin-bottom:14px;line-height:1.6;}
+.io-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+.io-box{background:#070a10;border:1px solid var(--border);border-radius:10px;padding:12px 16px;}
+.io-box label{display:block;font-size:.62rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;font-family:'Syne',sans-serif;}
+.io-box code{font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--teal);}
+.hint-strip{
+  background:rgba(245,200,66,.06);border-left:2px solid var(--yellow);
+  border-radius:8px;padding:9px 14px;font-size:.8rem;color:var(--yellow);
+  margin-bottom:14px;
+}
+.ans-toggle{
+  background:transparent;border:1px solid var(--border);
+  color:var(--muted);font-family:'Syne',sans-serif;font-size:.8rem;font-weight:600;
+  padding:7px 18px;border-radius:40px;cursor:pointer;transition:all .18s;
+}
+.ans-toggle:hover{border-color:var(--teal);color:var(--teal);}
+.ans-section{display:none;margin-top:14px;}
+.ans-section.open{display:block;}
+
+/* === MODAL === */
+.modal-ov{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,.75);backdrop-filter:blur(8px);
+  z-index:1000;align-items:center;justify-content:center;
+}
+.modal-ov.show{display:flex;}
+.modal{
+  background:var(--card);border:1px solid rgba(0,212,170,.3);
+  border-radius:20px;padding:36px 32px 28px;
+  max-width:360px;width:90%;text-align:center;
+  box-shadow:0 0 60px rgba(0,212,170,.12);
+  animation:popIn .25s ease;
+}
+@keyframes popIn{from{transform:scale(.88);opacity:0;}to{transform:scale(1);opacity:1;}}
+.modal-icon{font-size:2.8rem;margin-bottom:10px;}
+.modal h2{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;margin-bottom:6px;}
+.modal p{color:var(--muted);font-size:.84rem;margin-bottom:20px;}
+.modal input{
+  width:100%;padding:12px;
+  background:#070a10;border:1px solid rgba(0,212,170,.3);
+  border-radius:10px;color:var(--white);
+  font-family:'JetBrains Mono',monospace;font-size:1.1rem;
+  text-align:center;letter-spacing:8px;outline:none;margin-bottom:12px;transition:border .2s;
+}
+.modal input:focus{border-color:var(--teal);}
+.modal-ok{
+  width:100%;background:var(--teal);color:#000;border:none;
+  font-family:'Syne',sans-serif;font-weight:700;font-size:.92rem;
+  padding:12px;border-radius:10px;cursor:pointer;transition:background .2s;
+}
+.modal-ok:hover{background:#00bfa0;}
+.modal-cancel{
+  background:none;border:none;color:var(--muted);
+  font-family:'DM Sans',sans-serif;font-size:.82rem;cursor:pointer;
+  margin-top:10px;display:block;width:100%;padding:6px;
+}
+.modal-err{color:var(--pink);font-size:.82rem;margin-bottom:8px;display:none;}
+
+@media(max-width:600px){
+  .hero h1{font-size:2.2rem;}
+  .restaurant-grid{grid-template-columns:1fr;gap:8px;}
+  .rarrow{transform:rotate(90deg);}
+  .rc-grid{grid-template-columns:1fr;}
+  .io-row{grid-template-columns:1fr;}
+  .flow-row{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<!-- MODAL -->
+<div class="modal-ov" id="pwModal">
+  <div class="modal">
+    <div class="modal-icon">🔑</div>
+    <h2>Answer Locked</h2>
+    <p>Enter the password to reveal.</p>
+    <input type="password" id="pwInput" placeholder="••••" maxlength="10">
+    <div class="modal-err" id="pwErr">❌ Wrong password!</div>
+    <button class="modal-ok" onclick="checkPw()">Unlock</button>
+    <button class="modal-cancel" onclick="closePw()">Cancel</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="lesson-tag">🐍 Python II · Lesson 5</div>
+  <h1>Libraries & APIs</h1>
+  <p class="hero-sub">Visual Guide · Minimal Text · Maximum Clarity</p>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <button class="nav-btn active" onclick="showTab('learn',this)">📐 Visual Guide</button>
+  <button class="nav-btn" onclick="showTab('quiz',this)">🧠 Quiz</button>
+  <button class="nav-btn" onclick="showTab('code',this)">💻 Problems</button>
+</nav>
+
+<div class="wrap">
+
+<!-- ========== LEARN ========== -->
+<div class="tab active" id="tab-learn">
+
+<!-- 1. WHAT IS A LIBRARY -->
+<div class="ccard teal">
+  <div class="sec">
+    <span class="sec-num">01</span>
+    <span class="sec-title">What is a Library?</span>
+    <span class="pg-badge">p. 106–107</span>
+  </div>
+  <!-- Visual metaphor: toolbox -->
+  <svg viewBox="0 0 700 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:700px;display:block;margin:0 auto 18px;">
+    <!-- toolbox base -->
+    <rect x="10" y="60" width="680" height="90" rx="14" fill="#0e1117" stroke="rgba(0,212,170,0.25)" stroke-width="1.5"/>
+    <rect x="10" y="50" width="680" height="20" rx="8" fill="#131820" stroke="rgba(0,212,170,0.25)" stroke-width="1.5"/>
+    <rect x="310" y="40" width="80" height="20" rx="6" fill="#00d4aa"/>
+    <text x="350" y="55" text-anchor="middle" font-family="'Syne',sans-serif" font-weight="700" font-size="10" fill="#000">HANDLE</text>
+    <text x="350" y="46" text-anchor="middle" font-family="'Syne',sans-serif" font-weight="800" font-size="13" fill="#fff">🧰 Python Library</text>
+    <!-- tools inside -->
+    <rect x="30" y="78" width="80" height="56" rx="10" fill="rgba(0,212,170,0.1)" stroke="rgba(0,212,170,0.3)" stroke-width="1"/>
+    <text x="70" y="100" text-anchor="middle" font-size="18">📊</text>
+    <text x="70" y="122" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="10" fill="#00d4aa">matplotlib</text>
+    <text x="70" y="134" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="9" fill="#6b7591">Charts &amp; Graphs</text>
+    <rect x="130" y="78" width="80" height="56" rx="10" fill="rgba(61,157,255,0.1)" stroke="rgba(61,157,255,0.3)" stroke-width="1"/>
+    <text x="170" y="100" text-anchor="middle" font-size="18">🌐</text>
+    <text x="170" y="122" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="10" fill="#3d9dff">requests</text>
+    <text x="170" y="134" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="9" fill="#6b7591">Web Requests</text>
+    <rect x="230" y="78" width="80" height="56" rx="10" fill="rgba(155,109,255,0.1)" stroke="rgba(155,109,255,0.3)" stroke-width="1"/>
+    <text x="270" y="100" text-anchor="middle" font-size="18">📅</text>
+    <text x="270" y="122" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="10" fill="#9b6dff">datetime</text>
+    <text x="270" y="134" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="9" fill="#6b7591">Date &amp; Time</text>
+    <rect x="330" y="78" width="80" height="56" rx="10" fill="rgba(245,200,66,0.1)" stroke="rgba(245,200,66,0.3)" stroke-width="1"/>
+    <text x="370" y="100" text-anchor="middle" font-size="18">🔢</text>
+    <text x="370" y="122" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="10" fill="#f5c842">math</text>
+    <text x="370" y="134" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="9" fill="#6b7591">Numbers</text>
+    <rect x="430" y="78" width="80" height="56" rx="10" fill="rgba(57,224,122,0.1)" stroke="rgba(57,224,122,0.3)" stroke-width="1"/>
+    <text x="470" y="100" text-anchor="middle" font-size="18">🎲</text>
+    <text x="470" y="122" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="10" fill="#39e07a">random</text>
+    <text x="470" y="134" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="9" fill="#6b7591">Random nums</text>
+    <text x="570" y="108" text-anchor="middle" font-size="22" fill="#6b7591">+ more</text>
+  </svg>
+  <div class="chip-row">
+    <div class="chip"><div class="chip-dot" style="background:var(--teal)"></div>Saves time — tools already built</div>
+    <div class="chip"><div class="chip-dot" style="background:var(--blue)"></div>Reliable — made by experts</div>
+    <div class="chip"><div class="chip-dot" style="background:var(--purple)"></div>Powerful — does complex things</div>
+  </div>
+</div>
+
+<!-- 2. WHAT IS AN API -->
+<div class="ccard orange">
+  <div class="sec">
+    <span class="sec-num">02</span>
+    <span class="sec-title">What is an API?</span>
+    <span class="pg-badge">p. 107</span>
+  </div>
+  <!-- Restaurant analogy -->
+  <div style="margin-bottom:16px;">
+    <div style="font-size:.78rem;color:var(--muted);margin-bottom:12px;font-family:'Syne',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:2px;">🍕 Think of a Restaurant...</div>
+    <div class="restaurant-grid">
+      <div class="rbox">
+        <span class="icon">🧑‍💻</span>
+        <div class="label">You (Program)</div>
+        <div class="sub">"I want pizza!"</div>
+      </div>
+      <div class="rarrow">→</div>
+      <div class="rbox hi">
+        <span class="icon">🤵</span>
+        <div class="label" style="color:var(--teal);">API (Waiter)</div>
+        <div class="sub">Takes your order</div>
+      </div>
+      <div class="rarrow">→</div>
+      <div class="rbox">
+        <span class="icon">👨‍🍳</span>
+        <div class="label">Library (Kitchen)</div>
+        <div class="sub">Does the hard work</div>
+      </div>
+    </div>
+  </div>
+  <div style="background:rgba(255,140,66,.07);border:1px solid rgba(255,140,66,.2);border-radius:12px;padding:14px 18px;font-size:.87rem;color:var(--muted2);line-height:1.6;">
+    <strong style="color:var(--orange);">API</strong> = Application Programming Interface. It lets your program talk to another service. You ask for data → it sends you the answer. You do NOT need to know how it works inside.
+  </div>
+  <div class="chip-row" style="margin-top:12px;">
+    <div class="chip"><div class="chip-dot" style="background:var(--orange)"></div>Get weather data for any city</div>
+    <div class="chip"><div class="chip-dot" style="background:var(--yellow)"></div>Find currency exchange rates</div>
+  </div>
+</div>
+
+<!-- 3. HOW API WORKS -->
+<div class="ccard blue">
+  <div class="sec">
+    <span class="sec-num">03</span>
+    <span class="sec-title">How an API Works</span>
+    <span class="pg-badge">p. 107–108</span>
+  </div>
+  <div class="flow-row">
+    <div class="fbox hi">
+      <span class="fi">💻</span>
+      <div class="fl">Your Program</div>
+      <div class="fs">sends request</div>
+    </div>
+    <div class="farrow">→</div>
+    <div class="fbox">
+      <span class="fi">🌐</span>
+      <div class="fl">HTTP Request</div>
+      <div class="fs">GET / POST</div>
+    </div>
+    <div class="farrow">→</div>
+    <div class="fbox">
+      <span class="fi">🖥️</span>
+      <div class="fl">API Server</div>
+      <div class="fs">processes it</div>
+    </div>
+    <div class="farrow">→</div>
+    <div class="fbox">
+      <span class="fi">📦</span>
+      <div class="fl">JSON Response</div>
+      <div class="fs">data returned</div>
+    </div>
+  </div>
+
+  <!-- HTTP Methods table -->
+  <div style="margin-top:20px;font-family:'Syne',sans-serif;font-size:.7rem;font-weight:700;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;">HTTP Methods (Verbs)</div>
+  <table class="methods-table" style="border:1px solid var(--border);border-radius:12px;overflow:hidden;">
+    <thead>
+      <tr><th>Method</th><th>What it does</th><th>Example</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="m-badge m-get">GET</span></td>
+        <td style="color:var(--white);">Retrieve data</td>
+        <td style="color:var(--muted);font-size:.8rem;">Get weather forecast</td>
+      </tr>
+      <tr>
+        <td><span class="m-badge m-post">POST</span></td>
+        <td style="color:var(--white);">Submit data</td>
+        <td style="color:var(--muted);font-size:.8rem;">Submit a form</td>
+      </tr>
+      <tr>
+        <td><span class="m-badge m-put">PUT</span></td>
+        <td style="color:var(--white);">Update data</td>
+        <td style="color:var(--muted);font-size:.8rem;">Update a user profile</td>
+      </tr>
+      <tr>
+        <td><span class="m-badge m-del">DELETE</span></td>
+        <td style="color:var(--white);">Remove data</td>
+        <td style="color:var(--muted);font-size:.8rem;">Delete a record</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- 4. JSON -->
+<div class="ccard purple">
+  <div class="sec">
+    <span class="sec-num">04</span>
+    <span class="sec-title">JSON — How APIs Send Data</span>
+    <span class="pg-badge">p. 109</span>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;">
+    <div>
+      <div style="font-size:.78rem;color:var(--muted);margin-bottom:10px;font-family:'Syne',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:2px;">JSON Example</div>
+      <div class="json-visual">
+        <div class="json-brace">{</div>
+        <div style="padding-left:16px;">
+          <div class="json-pair"><span class="json-key">"city"</span><span style="color:var(--muted2)">:</span>&nbsp;<span class="json-val-str">"New York"</span><span style="color:var(--muted2)">,</span></div>
+          <div class="json-pair"><span class="json-key">"temperature"</span><span style="color:var(--muted2)">:</span>&nbsp;<span class="json-val-num">22</span><span style="color:var(--muted2)">,</span></div>
+          <div class="json-pair"><span class="json-key">"weather"</span><span style="color:var(--muted2)">:</span>&nbsp;<span class="json-val-str">"Clear"</span></div>
+        </div>
+        <div class="json-brace">}</div>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:.78rem;color:var(--muted);margin-bottom:10px;font-family:'Syne',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:2px;">Key → Value</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="background:rgba(255,140,66,.08);border:1px solid rgba(255,140,66,.2);border-radius:10px;padding:12px 14px;">
+          <div style="font-size:.7rem;color:var(--orange);font-family:'Syne',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">Keys (Labels)</div>
+          <span class="pill or">"city"</span>
+          <span class="pill or">"temperature"</span>
+          <span class="pill or">"weather"</span>
+        </div>
+        <div style="background:rgba(0,212,170,.08);border:1px solid rgba(0,212,170,.2);border-radius:10px;padding:12px 14px;">
+          <div style="font-size:.7rem;color:var(--teal);font-family:'Syne',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">Values (Data)</div>
+          <span class="pill tl">"New York"</span>
+          <span class="pill tl">22</span>
+          <span class="pill tl">"Clear"</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Response codes -->
+  <div style="margin-top:20px;font-family:'Syne',sans-serif;font-size:.7rem;font-weight:700;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;">Response Codes</div>
+  <div class="rc-grid">
+    <div class="rc-box ok">
+      <div class="rc-code">200</div>
+      <div><div style="font-weight:600;color:var(--white);font-size:.85rem;">OK</div><div class="rc-desc">Request succeeded ✅</div></div>
+    </div>
+    <div class="rc-box created">
+      <div class="rc-code">201</div>
+      <div><div style="font-weight:600;color:var(--white);font-size:.85rem;">Created</div><div class="rc-desc">Resource created</div></div>
+    </div>
+    <div class="rc-box nf">
+      <div class="rc-code">404</div>
+      <div><div style="font-weight:600;color:var(--white);font-size:.85rem;">Not Found</div><div class="rc-desc">Doesn't exist ⚠️</div></div>
+    </div>
+    <div class="rc-box err">
+      <div class="rc-code">500</div>
+      <div><div style="font-weight:600;color:var(--white);font-size:.85rem;">Server Error</div><div class="rc-desc">Server-side issue ❌</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 5. INSTALL LIBRARIES -->
+<div class="ccard green">
+  <div class="sec">
+    <span class="sec-num">05</span>
+    <span class="sec-title">Install Libraries with pip</span>
+    <span class="pg-badge">p. 112–113</span>
+  </div>
+
+  <!-- two libraries side by side -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px;">
+    <div style="background:rgba(61,157,255,.08);border:1px solid rgba(61,157,255,.25);border-radius:14px;padding:16px;text-align:center;">
+      <div style="font-size:1.8rem;margin-bottom:6px;">🌐</div>
+      <div style="font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--blue);font-size:.9rem;margin-bottom:6px;">requests</div>
+      <div style="font-size:.78rem;color:var(--muted2);">Sends requests to websites. Gets data from the internet.</div>
+      <div style="margin-top:10px;background:#070a10;border-radius:8px;padding:8px;font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--green);">pip install requests</div>
+    </div>
+    <div style="background:rgba(57,224,122,.08);border:1px solid rgba(57,224,122,.25);border-radius:14px;padding:16px;text-align:center;">
+      <div style="font-size:1.8rem;margin-bottom:6px;">📈</div>
+      <div style="font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--green);font-size:.9rem;margin-bottom:6px;">matplotlib</div>
+      <div style="font-size:.78rem;color:var(--muted2);">Creates charts, graphs, and plots from data.</div>
+      <div style="margin-top:10px;background:#070a10;border-radius:8px;padding:8px;font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--green);">pip install matplotlib</div>
+    </div>
+  </div>
+
+  <!-- Steps to install -->
+  <div style="font-family:'Syne',sans-serif;font-size:.7rem;font-weight:700;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;">Steps: Open VS Code Terminal</div>
+  <div class="steps">
+    <div class="step"><div class="step-text">Open <strong>Visual Studio Code</strong> and click <strong>Terminal</strong> in the menu bar.</div></div>
+    <div class="step"><div class="step-text">Click <strong>New Terminal</strong>. A panel opens at the bottom.</div></div>
+    <div class="step"><div class="step-text">Type <code>pip install requests</code> and press <strong>Enter</strong>.</div></div>
+    <div class="step"><div class="step-text">Then type <code>pip install matplotlib</code> and press <strong>Enter</strong>.</div></div>
+  </div>
+</div>
+
+<!-- 6. CONNECT TO OPEN-METEO API -->
+<div class="ccard teal">
+  <div class="sec">
+    <span class="sec-num">06</span>
+    <span class="sec-title">Connecting to the Weather API</span>
+    <span class="pg-badge">p. 110–114</span>
+  </div>
+
+  <!-- URL building visual -->
+  <div style="background:#070a10;border-radius:12px;padding:18px;margin-bottom:16px;border:1px solid rgba(0,212,170,.12);overflow-x:auto;">
+    <div style="font-size:.7rem;color:var(--muted);font-family:'Syne',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:10px;">API URL Example</div>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:.72rem;line-height:1.8;white-space:nowrap;">
+      <span style="color:var(--teal);">https://api.open-meteo.com/v1/forecast</span><span style="color:var(--muted2);">?</span><span style="color:var(--orange);">latitude</span><span style="color:var(--muted2);">=</span><span style="color:var(--yellow);">37.7749</span><span style="color:var(--muted2);">&amp;</span><span style="color:var(--orange);">longitude</span><span style="color:var(--muted2);">=</span><span style="color:var(--yellow);">-122.4194</span><span style="color:var(--muted2);">&amp;</span><span style="color:var(--orange);">hourly</span><span style="color:var(--muted2);">=</span><span style="color:var(--blue);">temperature_2m</span>
+    </div>
+    <div style="display:flex;gap:16px;margin-top:12px;flex-wrap:wrap;">
+      <div style="font-size:.75rem;"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--teal);margin-right:5px;vertical-align:middle;"></span><span style="color:var(--muted2);">Base URL</span></div>
+      <div style="font-size:.75rem;"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--orange);margin-right:5px;vertical-align:middle;"></span><span style="color:var(--muted2);">Parameters</span></div>
+      <div style="font-size:.75rem;"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--yellow);margin-right:5px;vertical-align:middle;"></span><span style="color:var(--muted2);">Values (San Francisco)</span></div>
+    </div>
+  </div>
+
+  <!-- Full code example -->
+  <div style="font-family:'Syne',sans-serif;font-size:.7rem;font-weight:700;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;">Full Code (p.114–115)</div>
+  <div class="code">
+    <span class="kw">import</span> <span class="imp">requests</span><br>
+    <span class="kw">import</span> <span class="imp">matplotlib.pyplot</span> <span class="kw">as</span> plt<br>
+    <br>
+    <span class="cmt"># API details</span><br>
+    city = <span class="str">"San Francisco"</span><br>
+    url = <span class="str">"https://api.open-meteo.com/v1/forecast?latitude=37.7749&longitude=-122.4194&hourly=temperature_2m&forecast_days=1"</span><br>
+    <br>
+    <span class="cmt"># Send GET request</span><br>
+    response = <span class="fn">requests</span>.get(url)<br>
+    <br>
+    <span class="cmt"># Check if successful</span><br>
+    <span class="kw">if</span> response.status_code == <span class="num">200</span>:<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;data = response.<span class="fn">json</span>()<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">if</span> <span class="str">"hourly"</span> <span class="kw">in</span> data:<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;temperatures = data[<span class="str">"hourly"</span>][<span class="str">"temperature_2m"</span>][:<span class="num">24</span>]<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;hours = <span class="fn">range</span>(<span class="num">1</span>, <span class="num">25</span>)<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="cmt"># Plot the graph</span><br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;plt.<span class="fn">plot</span>(hours, temperatures, marker=<span class="str">"o"</span>)<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;plt.<span class="fn">title</span>(<span class="str">"Hourly Temperature in "</span> + city)<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;plt.<span class="fn">xlabel</span>(<span class="str">'Hour'</span>)<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;plt.<span class="fn">ylabel</span>(<span class="str">'Temperature (°C)'</span>)<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;plt.<span class="fn">grid</span>(<span class="kw">True</span>)<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;plt.<span class="fn">show</span>()<br>
+    <span class="kw">else</span>:<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(<span class="str">"Failed. HTTP Status: "</span> + <span class="fn">str</span>(response.status_code))
+  </div>
+
+  <!-- Code annotations -->
+  <div class="chip-row" style="margin-top:14px;">
+    <div class="chip"><div class="chip-dot" style="background:var(--teal)"></div><code style="font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--teal);">requests.get(url)</code> — sends HTTP GET</div>
+    <div class="chip"><div class="chip-dot" style="background:var(--blue)"></div><code style="font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--blue);">status_code == 200</code> — means success</div>
+    <div class="chip"><div class="chip-dot" style="background:var(--orange)"></div><code style="font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--orange);">.json()</code> — converts to Python dict</div>
+    <div class="chip"><div class="chip-dot" style="background:var(--purple)"></div><code style="font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--purple);">temperature_2m</code> — air temp at 2m height</div>
+  </div>
+</div>
+
+<!-- 7. THE GRAPH OUTPUT -->
+<div class="ccard orange">
+  <div class="sec">
+    <span class="sec-num">07</span>
+    <span class="sec-title">What the Output Looks Like</span>
+    <span class="pg-badge">p. 115</span>
+  </div>
+  <!-- Inline SVG chart illustration -->
+  <svg viewBox="0 0 640 260" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:640px;display:block;margin:0 auto 10px;background:#070a10;border-radius:12px;border:1px solid rgba(255,255,255,.06);">
+    <!-- grid lines -->
+    <line x1="60" y1="20" x2="60" y2="220" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+    <line x1="60" y1="220" x2="600" y2="220" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+    <line x1="60" y1="170" x2="600" y2="170" stroke="rgba(255,255,255,.04)" stroke-dasharray="3,3" stroke-width="1"/>
+    <line x1="60" y1="120" x2="600" y2="120" stroke="rgba(255,255,255,.04)" stroke-dasharray="3,3" stroke-width="1"/>
+    <line x1="60" y1="70" x2="600" y2="70" stroke="rgba(255,255,255,.04)" stroke-dasharray="3,3" stroke-width="1"/>
+    <!-- axis labels -->
+    <text x="320" y="248" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="11" fill="#6b7591">Hour</text>
+    <text x="15" y="120" text-anchor="middle" font-family="'DM Sans',sans-serif" font-size="10" fill="#6b7591" transform="rotate(-90,15,120)">Temperature (°C)</text>
+    <text x="350" y="18" text-anchor="middle" font-family="'Syne',sans-serif" font-size="12" font-weight="700" fill="#eef0f7">Hourly Temperature in San Francisco</text>
+    <!-- x labels -->
+    <text x="60" y="234" text-anchor="middle" font-size="9" fill="#6b7591">0</text>
+    <text x="170" y="234" text-anchor="middle" font-size="9" fill="#6b7591">5</text>
+    <text x="280" y="234" text-anchor="middle" font-size="9" fill="#6b7591">10</text>
+    <text x="390" y="234" text-anchor="middle" font-size="9" fill="#6b7591">15</text>
+    <text x="500" y="234" text-anchor="middle" font-size="9" fill="#6b7591">20</text>
+    <text x="600" y="234" text-anchor="middle" font-size="9" fill="#6b7591">24</text>
+    <!-- y labels -->
+    <text x="52" y="224" text-anchor="end" font-size="9" fill="#6b7591">6</text>
+    <text x="52" y="174" text-anchor="end" font-size="9" fill="#6b7591">8</text>
+    <text x="52" y="124" text-anchor="end" font-size="9" fill="#6b7591">12</text>
+    <text x="52" y="74" text-anchor="end" font-size="9" fill="#6b7591">14</text>
+    <!-- temperature line (simulated) -->
+    <polyline points="60,195 82,193 104,191 126,190 148,188 170,186 192,180 214,165 236,145 258,110 280,85 302,75 324,70 346,75 368,90 390,115 412,140 434,155 456,160 478,158 500,156 522,157 544,160 566,162 588,163" 
+      fill="none" stroke="#00d4aa" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- dots -->
+    <circle cx="60" cy="195" r="3.5" fill="#00d4aa"/><circle cx="82" cy="193" r="3.5" fill="#00d4aa"/>
+    <circle cx="104" cy="191" r="3.5" fill="#00d4aa"/><circle cx="126" cy="190" r="3.5" fill="#00d4aa"/>
+    <circle cx="148" cy="188" r="3.5" fill="#00d4aa"/><circle cx="170" cy="186" r="3.5" fill="#00d4aa"/>
+    <circle cx="192" cy="180" r="3.5" fill="#00d4aa"/><circle cx="214" cy="165" r="3.5" fill="#00d4aa"/>
+    <circle cx="236" cy="145" r="3.5" fill="#00d4aa"/><circle cx="258" cy="110" r="3.5" fill="#00d4aa"/>
+    <circle cx="280" cy="85" r="3.5" fill="#00d4aa"/><circle cx="302" cy="75" r="3.5" fill="#00d4aa"/>
+    <circle cx="324" cy="70" r="3.5" fill="#00d4aa"/><circle cx="346" cy="75" r="3.5" fill="#00d4aa"/>
+    <circle cx="368" cy="90" r="3.5" fill="#00d4aa"/><circle cx="390" cy="115" r="3.5" fill="#00d4aa"/>
+    <circle cx="412" cy="140" r="3.5" fill="#00d4aa"/><circle cx="434" cy="155" r="3.5" fill="#00d4aa"/>
+    <circle cx="456" cy="160" r="3.5" fill="#00d4aa"/><circle cx="478" cy="158" r="3.5" fill="#00d4aa"/>
+    <circle cx="500" cy="156" r="3.5" fill="#00d4aa"/><circle cx="522" cy="157" r="3.5" fill="#00d4aa"/>
+    <circle cx="544" cy="160" r="3.5" fill="#00d4aa"/><circle cx="566" cy="162" r="3.5" fill="#00d4aa"/>
+    <!-- plt functions label -->
+    <rect x="68" y="40" width="200" height="22" rx="5" fill="rgba(61,157,255,.15)" stroke="rgba(61,157,255,.3)" stroke-width="1"/>
+    <text x="168" y="55" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="10" fill="#3d9dff">plt.plot() + plt.grid(True)</text>
+  </svg>
+  <div style="font-size:.8rem;color:var(--muted2);text-align:center;margin-top:4px;">Made using <span style="color:var(--green);font-family:'JetBrains Mono',monospace;">matplotlib</span> — temperature rises midday, cools at night</div>
+</div>
+
+</div>
+<!-- END LEARN -->
+
+<!-- ========== QUIZ ========== -->
+<div class="tab" id="tab-quiz">
+  <div class="quiz-score">
+    <div class="score-ring" id="scoreRing">0/8</div>
+    <div style="font-size:.8rem;color:var(--muted);">Answer all 8 questions</div>
+  </div>
+  <button class="reset-btn" onclick="resetQuiz()">🔄 Reset Quiz</button>
+
+  <div class="qcard" id="q1">
+    <div class="qn">Q 01 · Library Basics</div>
+    <div class="qq">What is a <code>library</code> in Python?</div>
+    <div class="qopts">
+      <button class="qopt" onclick="ans(this,false,'q1')">A place to read books</button>
+      <button class="qopt" onclick="ans(this,true,'q1')">A collection of ready-made tools you can use in your programs</button>
+      <button class="qopt" onclick="ans(this,false,'q1')">A type of loop in Python</button>
+      <button class="qopt" onclick="ans(this,false,'q1')">A way to print text on screen</button>
+    </div>
+    <div class="qfb" id="fb-q1"></div>
+  </div>
+
+  <div class="qcard" id="q2">
+    <div class="qn">Q 02 · API Analogy</div>
+    <div class="qq">In the restaurant analogy, what does the <strong>API</strong> represent?</div>
+    <div class="qopts">
+      <button class="qopt" onclick="ans(this,false,'q2')">The kitchen (where food is made)</button>
+      <button class="qopt" onclick="ans(this,true,'q2')">The waiter (takes your order and brings back the result)</button>
+      <button class="qopt" onclick="ans(this,false,'q2')">The menu (list of food)</button>
+      <button class="qopt" onclick="ans(this,false,'q2')">The customer (you)</button>
+    </div>
+    <div class="qfb" id="fb-q2"></div>
+  </div>
+
+  <div class="qcard" id="q3">
+    <div class="qn">Q 03 · HTTP Methods</div>
+    <div class="qq">Which HTTP method is used to <strong>retrieve</strong> data from a server?</div>
+    <div class="qopts">
+      <button class="qopt" onclick="ans(this,false,'q3')">POST</button>
+      <button class="qopt" onclick="ans(this,false,'q3')">DELETE</button>
+      <button class="qopt" onclick="ans(this,true,'q3')">GET</button>
+      <button class="qopt" onclick="ans(this,false,'q3')">PUT</button>
+    </div>
+    <div class="qfb" id="fb-q3"></div>
+  </div>
+
+  <div class="qcard" id="q4">
+    <div class="qn">Q 04 · JSON Format</div>
+    <div class="qq">JSON stores data as ___.</div>
+    <div class="qopts">
+      <button class="qopt" onclick="ans(this,false,'q4')">Rows and columns (like Excel)</button>
+      <button class="qopt" onclick="ans(this,true,'q4')">Key-value pairs (like "city": "New York")</button>
+      <button class="qopt" onclick="ans(this,false,'q4')">Python functions</button>
+      <button class="qopt" onclick="ans(this,false,'q4')">HTML tags</button>
+    </div>
+    <div class="qfb" id="fb-q4"></div>
+  </div>
+
+  <div class="qcard" id="q5">
+    <div class="qn">Q 05 · Response Codes</div>
+    <div class="qq">What does response code <code>200</code> mean?</div>
+    <div class="qopts">
+      <button class="qopt" onclick="ans(this,false,'q5')">Page not found</button>
+      <button class="qopt" onclick="ans(this,false,'q5')">Server error</button>
+      <button class="qopt" onclick="ans(this,true,'q5')">Request succeeded</button>
+      <button class="qopt" onclick="ans(this,false,'q5')">New resource created</button>
+    </div>
+    <div class="qfb" id="fb-q5"></div>
+  </div>
+
+  <div class="qcard" id="q6">
+    <div class="qn">Q 06 · Installing Libraries</div>
+    <div class="qq">Which tool installs Python libraries like <code>requests</code>?</div>
+    <div class="qopts">
+      <button class="qopt" onclick="ans(this,false,'q6')">npm</button>
+      <button class="qopt" onclick="ans(this,true,'q6')">pip</button>
+      <button class="qopt" onclick="ans(this,false,'q6')">git</button>
+      <button class="qopt" onclick="ans(this,false,'q6')">brew</button>
+    </div>
+    <div class="qfb" id="fb-q6"></div>
+  </div>
+
+  <div class="qcard" id="q7">
+    <div class="qn">Q 07 · Code</div>
+    <div class="qq">What does <code>response.json()</code> do?</div>
+    <div class="qopts">
+      <button class="qopt" onclick="ans(this,false,'q7')">Sends a request to the API</button>
+      <button class="qopt" onclick="ans(this,false,'q7')">Prints the response on screen</button>
+      <button class="qopt" onclick="ans(this,true,'q7')">Converts the API response into a Python dictionary</button>
+      <button class="qopt" onclick="ans(this,false,'q7')">Checks if the response code is 200</button>
+    </div>
+    <div class="qfb" id="fb-q7"></div>
+  </div>
+
+  <div class="qcard" id="q8">
+    <div class="qn">Q 08 · matplotlib</div>
+    <div class="qq">Which library is used to draw charts and graphs?</div>
+    <div class="qopts">
+      <button class="qopt" onclick="ans(this,false,'q8')">requests</button>
+      <button class="qopt" onclick="ans(this,false,'q8')">json</button>
+      <button class="qopt" onclick="ans(this,true,'q8')">matplotlib</button>
+      <button class="qopt" onclick="ans(this,false,'q8')">turtle</button>
+    </div>
+    <div class="qfb" id="fb-q8"></div>
+  </div>
+</div>
+
+<!-- ========== PROBLEMS ========== -->
+<div class="tab" id="tab-code">
+
+  <div class="pcard lv1">
+    <span class="lv-badge">⭐ Level 1 — Very Easy</span>
+    <h3>Import a Library</h3>
+    <p>Write code to import the <strong>requests</strong> library and the <strong>math</strong> library. Then print the value of pi using math.</p>
+    <div class="io-row">
+      <div class="io-box"><label>Input</label><code>(none)</code></div>
+      <div class="io-box"><label>Output</label><code>3.141592653589793</code></div>
+    </div>
+    <div class="hint-strip">💡 Use <code>import math</code> then <code>print(math.pi)</code></div>
+    <button class="ans-toggle" onclick="toggleAns(this,'a1')">🔑 Show Answer</button>
+    <div class="ans-section" id="a1">
+      <div class="code">
+        <span class="kw">import</span> <span class="imp">requests</span><br>
+        <span class="kw">import</span> <span class="imp">math</span><br><br>
+        <span class="fn">print</span>(math.pi)
+      </div>
+    </div>
+  </div>
+
+  <div class="pcard lv2">
+    <span class="lv-badge">⭐⭐ Level 2 — Easy</span>
+    <h3>Read JSON Data</h3>
+    <p>You are given a JSON-like dictionary. Print the city name and temperature from it.</p>
+    <div class="io-row">
+      <div class="io-box"><label>Input</label><code>data = {"city":"Seoul", "temp":22}</code></div>
+      <div class="io-box"><label>Output</label><code>Seoul 22</code></div>
+    </div>
+    <div class="hint-strip">💡 Use <code>data["city"]</code> and <code>data["temp"]</code></div>
+    <button class="ans-toggle" onclick="toggleAns(this,'a2')">🔑 Show Answer</button>
+    <div class="ans-section" id="a2">
+      <div class="code">
+        data = {<span class="str">"city"</span>: <span class="str">"Seoul"</span>, <span class="str">"temp"</span>: <span class="num">22</span>}<br><br>
+        <span class="fn">print</span>(data[<span class="str">"city"</span>], data[<span class="str">"temp"</span>])
+      </div>
+    </div>
+  </div>
+
+  <div class="pcard lv3">
+    <span class="lv-badge">⭐⭐⭐ Level 3 — Medium</span>
+    <h3>Check the Response Code</h3>
+    <p>Simulate an API response code. Ask the user to enter a code (200, 404, 500). Print what it means.</p>
+    <div class="io-row">
+      <div class="io-box"><label>Input</label><code>404</code></div>
+      <div class="io-box"><label>Output</label><code>Not Found</code></div>
+    </div>
+    <div class="hint-strip">💡 Use <code>if / elif / else</code> to check the code</div>
+    <button class="ans-toggle" onclick="toggleAns(this,'a3')">🔑 Show Answer</button>
+    <div class="ans-section" id="a3">
+      <div class="code">
+        code = <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">"Enter response code: "</span>))<br><br>
+        <span class="kw">if</span> code == <span class="num">200</span>:<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(<span class="str">"Request Succeeded"</span>)<br>
+        <span class="kw">elif</span> code == <span class="num">404</span>:<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(<span class="str">"Not Found"</span>)<br>
+        <span class="kw">elif</span> code == <span class="num">500</span>:<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(<span class="str">"Server Error"</span>)<br>
+        <span class="kw">else</span>:<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(<span class="str">"Unknown code"</span>)
+      </div>
+    </div>
+  </div>
+
+  <div class="pcard lv4">
+    <span class="lv-badge">⭐⭐⭐⭐ Level 4 — Hard</span>
+    <h3>Send a GET Request</h3>
+    <p>Use the <strong>requests</strong> library to send a GET request to the Open-Meteo API for Seoul (lat: 37.5665, lon: 126.978). Print the status code and whether it succeeded.</p>
+    <div class="io-row">
+      <div class="io-box"><label>Input</label><code>(none — real API)</code></div>
+      <div class="io-box"><label>Output</label><code>200 — Success!</code></div>
+    </div>
+    <div class="hint-strip">💡 Use <code>requests.get(url)</code> and check <code>response.status_code</code></div>
+    <button class="ans-toggle" onclick="toggleAns(this,'a4')">🔑 Show Answer</button>
+    <div class="ans-section" id="a4">
+      <div class="code">
+        <span class="kw">import</span> <span class="imp">requests</span><br><br>
+        url = <span class="str">"https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.9780&hourly=temperature_2m&forecast_days=1"</span><br><br>
+        response = <span class="fn">requests</span>.get(url)<br><br>
+        <span class="fn">print</span>(response.status_code)<br>
+        <span class="kw">if</span> response.status_code == <span class="num">200</span>:<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(<span class="str">"Success!"</span>)<br>
+        <span class="kw">else</span>:<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(<span class="str">"Failed."</span>)
+      </div>
+    </div>
+  </div>
+
+  <div class="pcard lv5">
+    <span class="lv-badge">⭐⭐⭐⭐⭐ Level 5 — Challenge</span>
+    <h3>Compare Two Cities</h3>
+    <p>Fetch hourly temperature data for <strong>Seoul</strong> and <strong>Busan</strong> using the Open-Meteo API. Plot both on the same graph with different colors using matplotlib. Add a title, axis labels, and a legend.</p>
+    <div class="io-row">
+      <div class="io-box"><label>Input</label><code>(real API call)</code></div>
+      <div class="io-box"><label>Output</label><code>Line graph with 2 cities</code></div>
+    </div>
+    <div class="hint-strip">💡 Make two API calls. Use <code>plt.plot()</code> twice. Add <code>plt.legend()</code></div>
+    <button class="ans-toggle" onclick="toggleAns(this,'a5')">🔑 Show Answer</button>
+    <div class="ans-section" id="a5">
+      <div class="code">
+        <span class="kw">import</span> <span class="imp">requests</span><br>
+        <span class="kw">import</span> <span class="imp">matplotlib.pyplot</span> <span class="kw">as</span> plt<br><br>
+        url_seoul = <span class="str">"https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.9780&hourly=temperature_2m&forecast_days=1"</span><br>
+        url_busan = <span class="str">"https://api.open-meteo.com/v1/forecast?latitude=35.1796&longitude=129.0756&hourly=temperature_2m&forecast_days=1"</span><br><br>
+        r1 = <span class="fn">requests</span>.get(url_seoul)<br>
+        r2 = <span class="fn">requests</span>.get(url_busan)<br><br>
+        <span class="kw">if</span> r1.status_code == <span class="num">200</span> <span class="kw">and</span> r2.status_code == <span class="num">200</span>:<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;d1 = r1.<span class="fn">json</span>()<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;d2 = r2.<span class="fn">json</span>()<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;t1 = d1[<span class="str">"hourly"</span>][<span class="str">"temperature_2m"</span>][:<span class="num">24</span>]<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;t2 = d2[<span class="str">"hourly"</span>][<span class="str">"temperature_2m"</span>][:<span class="num">24</span>]<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;hours = <span class="fn">range</span>(<span class="num">1</span>, <span class="num">25</span>)<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;plt.<span class="fn">plot</span>(hours, t1, marker=<span class="str">"o"</span>, color=<span class="str">"blue"</span>, label=<span class="str">"Seoul"</span>)<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;plt.<span class="fn">plot</span>(hours, t2, marker=<span class="str">"o"</span>, color=<span class="str">"red"</span>, label=<span class="str">"Busan"</span>)<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;plt.<span class="fn">title</span>(<span class="str">"Hourly Temperature Comparison"</span>)<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;plt.<span class="fn">xlabel</span>(<span class="str">"Hour"</span>)<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;plt.<span class="fn">ylabel</span>(<span class="str">"Temperature (°C)"</span>)<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;plt.<span class="fn">legend</span>()<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;plt.<span class="fn">grid</span>(<span class="kw">True</span>)<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;plt.<span class="fn">show</span>()<br>
+        <span class="kw">else</span>:<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="fn">print</span>(<span class="str">"Failed to get data."</span>)
+      </div>
+    </div>
+  </div>
+
+</div><!-- /tab-code -->
+</div><!-- /wrap -->
+
+<script>
+// TABS
+function showTab(id,btn){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// QUIZ
+let score=0,answered={};
+const total=8;
+function ans(btn,correct,qid){
+  if(answered[qid])return;
+  answered[qid]=true;
+  btn.closest('.qcard').querySelectorAll('.qopt').forEach(o=>o.disabled=true);
+  const fb=document.getElementById('fb-'+qid);
+  if(correct){btn.classList.add('correct');score++;fb.textContent='✅ Correct!';fb.className='qfb show ok';}
+  else{btn.classList.add('wrong');fb.textContent='❌ Review the lesson!';fb.className='qfb show no';}
+  document.getElementById('scoreRing').textContent=score+'/'+total;
+}
+function resetQuiz(){
+  score=0;answered={};
+  document.getElementById('scoreRing').textContent='0/'+total;
+  document.querySelectorAll('.qopt').forEach(o=>{o.disabled=false;o.classList.remove('correct','wrong');});
+  document.querySelectorAll('.qfb').forEach(f=>f.className='qfb');
+}
+
+// ANSWERS with password
+let pendingId=null;
+function toggleAns(btn,id){
+  const s=document.getElementById(id);
+  if(s.classList.contains('open')){s.classList.remove('open');btn.textContent='🔑 Show Answer';return;}
+  pendingId=id;
+  document.getElementById('pwModal').classList.add('show');
+  document.getElementById('pwInput').value='';
+  document.getElementById('pwErr').style.display='none';
+  setTimeout(()=>document.getElementById('pwInput').focus(),100);
+}
+function checkPw(){
+  if(document.getElementById('pwInput').value.trim()==='csa1'){
+    document.getElementById('pwModal').classList.remove('show');
+    const s=document.getElementById(pendingId);
+    s.classList.add('open');
+    s.previousElementSibling.textContent='🔒 Hide Answer';
+  }else{
+    document.getElementById('pwErr').style.display='block';
+    document.getElementById('pwInput').value='';
+  }
+}
+function closePw(){document.getElementById('pwModal').classList.remove('show');pendingId=null;}
+document.getElementById('pwInput').addEventListener('keydown',e=>{if(e.key==='Enter')checkPw();if(e.key==='Escape')closePw();});
+</script>
+</body>
+</html>

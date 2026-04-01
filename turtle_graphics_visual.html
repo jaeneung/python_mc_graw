@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drawing with Python – Turtle Graphics</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1120;
+  --card:#131d30;
+  --card2:#0e1828;
+  --teal:#00f5c4;
+  --lime:#aaff00;
+  --orange:#ff7e2a;
+  --red:#ff4655;
+  --yellow:#ffe135;
+  --purple:#c77dff;
+  --blue:#4dc9ff;
+  --white:#eef2ff;
+  --muted:#7888aa;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'Baloo 2',sans-serif;
+  background:var(--bg);
+  color:var(--white);
+  overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:radial-gradient(circle,rgba(0,245,196,.05) 1px,transparent 1px);
+  background-size:28px 28px;
+  pointer-events:none;z-index:0;
+}
+
+/* HERO */
+.hero{
+  position:relative;text-align:center;
+  padding:64px 20px 52px;z-index:1;
+  background:linear-gradient(160deg,#070e1c 0%,#0d1a0a 100%);
+  overflow:hidden;
+}
+.hero-glow{
+  position:absolute;top:-100px;left:50%;transform:translateX(-50%);
+  width:700px;height:380px;
+  background:radial-gradient(ellipse,rgba(0,245,196,.14) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-badge{
+  display:inline-block;
+  border:1.5px solid var(--teal);
+  color:var(--teal);
+  font-size:.72rem;font-weight:600;
+  letter-spacing:3px;text-transform:uppercase;
+  padding:5px 20px;border-radius:40px;margin-bottom:18px;
+}
+.hero h1{
+  font-size:3.6rem;font-weight:800;line-height:1;
+  background:linear-gradient(90deg,var(--teal),var(--lime),var(--yellow));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-sub{color:var(--muted);font-size:1rem;margin-top:10px;}
+.turtle-hero{font-size:4rem;margin-top:12px;animation:wobble 2s infinite;}
+@keyframes wobble{0%,100%{transform:rotate(-8deg);}50%{transform:rotate(8deg);}}
+
+/* NAV */
+.nav{
+  display:flex;justify-content:center;gap:8px;
+  padding:18px 16px;flex-wrap:wrap;position:sticky;top:0;
+  background:rgba(11,17,32,.92);backdrop-filter:blur(12px);
+  z-index:100;border-bottom:1px solid rgba(0,245,196,.1);
+}
+.nav-btn{
+  background:transparent;border:1.5px solid rgba(0,245,196,.3);
+  color:var(--muted);font-family:'Baloo 2',sans-serif;
+  font-size:.85rem;font-weight:600;
+  padding:8px 20px;border-radius:40px;cursor:pointer;
+  transition:all .2s;
+}
+.nav-btn:hover{border-color:var(--teal);color:var(--teal);}
+.nav-btn.active{background:var(--teal);color:#000;border-color:var(--teal);}
+
+/* WRAP */
+.wrap{max-width:980px;margin:0 auto;padding:40px 20px 80px;position:relative;z-index:1;}
+.tab{display:none;}.tab.active{display:block;}
+
+/* PAGE TAG */
+.page-tag{
+  display:inline-block;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+  color:var(--muted);font-size:.68rem;letter-spacing:2px;text-transform:uppercase;
+  padding:3px 12px;border-radius:20px;margin-bottom:14px;
+}
+
+/* CONCEPT CARD BASE */
+.ccard{
+  border-radius:20px;padding:30px 32px;margin-bottom:24px;
+  border:1px solid rgba(255,255,255,.07);
+  position:relative;overflow:hidden;
+}
+.ccard-title{
+  font-size:.68rem;letter-spacing:3px;text-transform:uppercase;
+  font-weight:700;margin-bottom:20px;
+}
+
+/* CODE BLOCK */
+.code-box{
+  background:#070e1c;border-radius:12px;
+  padding:18px 22px;
+  font-family:'Fira Code',monospace;font-size:.86rem;
+  line-height:1.95;border:1px solid rgba(255,255,255,.07);
+  overflow-x:auto;
+}
+.kw{color:#c678dd;}
+.fn{color:#61afef;}
+.str{color:#98c379;}
+.num{color:#e5c07b;}
+.cmt{color:#5c6370;font-style:italic;font-size:.82rem;}
+.mtd{color:#00f5c4;}
+
+/* ANN PILLS */
+.ann-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;}
+.ann{
+  display:flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.04);border-radius:10px;
+  padding:8px 14px;font-size:.78rem;
+  border-left:3px solid var(--teal);
+  flex:1;min-width:150px;
+}
+.ann.li{border-left-color:var(--lime);}
+.ann.or{border-left-color:var(--orange);}
+.ann.bl{border-left-color:var(--blue);}
+.ann.rd{border-left-color:var(--red);}
+.ann.yw{border-left-color:var(--yellow);}
+.ann-dot{width:9px;height:9px;border-radius:50%;background:var(--teal);flex-shrink:0;}
+.ann.li .ann-dot{background:var(--lime);}
+.ann.or .ann-dot{background:var(--orange);}
+.ann.bl .ann-dot{background:var(--blue);}
+.ann.rd .ann-dot{background:var(--red);}
+.ann.yw .ann-dot{background:var(--yellow);}
+
+/* FUNC TABLE */
+.func-table{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:14px;}
+.func-table th{
+  background:rgba(0,245,196,.1);color:var(--teal);
+  font-size:.68rem;letter-spacing:2px;text-transform:uppercase;
+  padding:10px 14px;text-align:left;border-bottom:2px solid rgba(0,245,196,.2);
+}
+.func-table td{
+  padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.06);
+  vertical-align:top;
+}
+.func-table tr:hover td{background:rgba(255,255,255,.025);}
+.func-table .fc{font-family:'Fira Code',monospace;color:var(--teal);font-size:.82rem;}
+.func-table .ex{font-family:'Fira Code',monospace;color:var(--lime);font-size:.78rem;}
+
+/* FLOW STRIP */
+.flow-strip{
+  display:flex;align-items:center;justify-content:center;
+  gap:0;flex-wrap:wrap;margin-top:16px;
+}
+.flow-node{
+  background:linear-gradient(135deg,#1a2840,#0f1e30);
+  border:1.5px solid rgba(255,255,255,.1);
+  border-radius:14px;padding:14px 18px;text-align:center;
+  font-size:.82rem;min-width:90px;
+}
+.flow-node .ni{font-size:1.6rem;display:block;}
+.flow-node .nl{color:var(--muted);font-size:.68rem;display:block;margin-top:2px;}
+.flow-node.hi{border-color:var(--teal);}
+.flow-arr{font-size:1.3rem;color:var(--teal);padding:0 6px;animation:pulse 1.6s infinite;}
+@keyframes pulse{0%,100%{opacity:.4;}50%{opacity:1;}}
+
+/* COORD SVG box */
+.coord-wrap{
+  background:#070e1c;border-radius:14px;
+  padding:20px;border:1px solid rgba(0,245,196,.15);
+  margin-top:14px;
+}
+
+/* GRID 2 */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+
+/* RESULT PREVIEW */
+.preview-box{
+  background:#070e1c;border-radius:12px;
+  border:1.5px solid rgba(0,245,196,.2);
+  padding:14px 18px;margin-top:12px;
+  font-family:'Fira Code',monospace;font-size:.82rem;
+  color:var(--teal);
+  text-align:center;
+}
+.preview-box .pr-label{font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;display:block;}
+
+/* LOOP DIAGRAM */
+.loop-diagram{
+  display:flex;gap:0;align-items:stretch;
+  background:#070e1c;border-radius:14px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.07);margin-top:14px;
+}
+.ld-side{
+  width:4px;flex-shrink:0;
+}
+.ld-content{padding:18px 20px;flex:1;}
+
+/* SHAPE GALLERY */
+.shape-gallery{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  gap:12px;margin-top:14px;
+}
+.shape-card{
+  background:#070e1c;border-radius:12px;padding:16px;
+  text-align:center;border:1px solid rgba(255,255,255,.07);
+  transition:border-color .2s;
+}
+.shape-card:hover{border-color:var(--teal);}
+.shape-card svg{width:60px;height:60px;margin-bottom:8px;}
+.shape-card .sc-name{font-size:.8rem;font-weight:700;color:var(--teal);}
+.shape-card .sc-code{font-family:'Fira Code',monospace;font-size:.7rem;color:var(--muted);margin-top:4px;}
+
+/* ============================================================
+   QUIZ
+============================================================ */
+.quiz-header{text-align:center;margin-bottom:28px;}
+.score-pill{
+  display:inline-block;
+  background:rgba(0,245,196,.1);border:1.5px solid var(--teal);
+  color:var(--teal);font-size:1.5rem;font-weight:800;
+  padding:8px 28px;border-radius:40px;margin-top:8px;
+}
+.qcard{
+  background:var(--card);border-radius:18px;padding:26px 28px;
+  margin-bottom:16px;border:1px solid rgba(255,255,255,.06);
+}
+.qn{font-size:.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-bottom:8px;}
+.qq{font-size:.96rem;font-weight:600;margin-bottom:16px;line-height:1.5;}
+.qq code{background:rgba(0,245,196,.1);color:var(--teal);padding:2px 8px;border-radius:6px;font-family:'Fira Code',monospace;}
+.qopts{display:flex;flex-direction:column;gap:8px;}
+.qopt{
+  background:rgba(255,255,255,.03);border:1.5px solid rgba(255,255,255,.08);
+  color:var(--white);font-family:'Baloo 2',sans-serif;font-size:.88rem;font-weight:600;
+  padding:11px 16px;border-radius:10px;cursor:pointer;text-align:left;
+  transition:all .18s;
+}
+.qopt:hover{border-color:var(--teal);background:rgba(0,245,196,.06);}
+.qopt.correct{background:rgba(0,245,196,.12);border-color:var(--teal);color:var(--teal);}
+.qopt.wrong{background:rgba(255,70,85,.08);border-color:var(--red);color:var(--red);}
+.qfb{display:none;margin-top:10px;padding:9px 14px;border-radius:8px;font-size:.85rem;font-weight:600;}
+.qfb.show{display:block;}
+.qfb.ok{background:rgba(0,245,196,.1);color:var(--teal);}
+.qfb.no{background:rgba(255,70,85,.08);color:var(--red);}
+.reset-btn{
+  display:block;margin:20px auto 0;
+  background:transparent;border:1.5px solid var(--teal);
+  color:var(--teal);font-family:'Baloo 2',sans-serif;
+  font-weight:700;font-size:.88rem;
+  padding:10px 28px;border-radius:40px;cursor:pointer;
+  transition:all .2s;
+}
+.reset-btn:hover{background:var(--teal);color:#000;}
+
+/* ============================================================
+   PROBLEMS
+============================================================ */
+.pcard{
+  background:var(--card);border-radius:18px;padding:26px 28px;
+  margin-bottom:20px;border:1px solid rgba(255,255,255,.06);
+  position:relative;overflow:hidden;
+}
+.pcard::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.pcard.lv1::before{background:linear-gradient(90deg,var(--teal),#00ffaa);}
+.pcard.lv2::before{background:linear-gradient(90deg,var(--lime),#88ff00);}
+.pcard.lv3::before{background:linear-gradient(90deg,var(--yellow),#ffaa00);}
+.pcard.lv4::before{background:linear-gradient(90deg,var(--orange),#ff3333);}
+.pcard.lv5::before{background:linear-gradient(90deg,var(--purple),var(--red));}
+.lv-badge{
+  font-size:.68rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  padding:3px 12px;border-radius:20px;display:inline-block;margin-bottom:12px;
+}
+.lv1 .lv-badge{background:rgba(0,245,196,.15);color:var(--teal);}
+.lv2 .lv-badge{background:rgba(170,255,0,.15);color:var(--lime);}
+.lv3 .lv-badge{background:rgba(255,225,53,.15);color:var(--yellow);}
+.lv4 .lv-badge{background:rgba(255,126,42,.15);color:var(--orange);}
+.lv5 .lv-badge{background:rgba(199,125,255,.15);color:var(--purple);}
+.pcard h3{font-size:1rem;font-weight:700;margin-bottom:10px;}
+.pcard p{font-size:.87rem;color:var(--muted);margin-bottom:14px;line-height:1.6;}
+.io-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+.io-box{background:#070e1c;border-radius:10px;padding:12px 16px;}
+.io-box label{display:block;font-size:.63rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+.io-box code{font-family:'Fira Code',monospace;font-size:.83rem;color:var(--teal);}
+.hint-strip{
+  display:flex;align-items:center;gap:8px;
+  background:rgba(255,126,42,.08);border-left:3px solid var(--orange);
+  border-radius:8px;padding:9px 14px;font-size:.8rem;color:var(--orange);
+  margin-bottom:14px;
+}
+.ans-toggle{
+  background:transparent;border:1.5px solid rgba(255,255,255,.15);
+  color:var(--muted);font-family:'Baloo 2',sans-serif;font-size:.82rem;font-weight:600;
+  padding:7px 18px;border-radius:40px;cursor:pointer;transition:all .18s;
+}
+.ans-toggle:hover{border-color:var(--teal);color:var(--teal);}
+.ans-section{display:none;margin-top:14px;}
+.ans-section.open{display:block;}
+.code-block{
+  background:#070e1c;color:#e2e8f0;font-family:'Fira Code',monospace;
+  font-size:.82rem;border-radius:10px;padding:16px 18px;line-height:1.8;
+  overflow-x:auto;
+}
+
+/* MODAL */
+.modal-ov{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,.75);backdrop-filter:blur(6px);
+  z-index:1000;align-items:center;justify-content:center;
+}
+.modal-ov.show{display:flex;}
+.modal{
+  background:#131d30;border:1px solid rgba(0,245,196,.3);
+  border-radius:20px;padding:36px 36px 28px;
+  max-width:360px;width:90%;text-align:center;
+  box-shadow:0 0 60px rgba(0,245,196,.12);
+  animation:popIn .3s ease;
+}
+@keyframes popIn{from{transform:scale(.85);opacity:0;}to{transform:scale(1);opacity:1;}}
+.modal-icon{font-size:3rem;margin-bottom:10px;}
+.modal h2{font-size:1.3rem;font-weight:800;margin-bottom:6px;}
+.modal p{color:var(--muted);font-size:.85rem;margin-bottom:20px;}
+.modal input{
+  width:100%;padding:12px;
+  background:#070e1c;border:1.5px solid rgba(0,245,196,.3);
+  border-radius:10px;color:var(--white);
+  font-family:'Fira Code',monospace;font-size:1.1rem;
+  text-align:center;letter-spacing:6px;outline:none;margin-bottom:12px;
+  transition:border .2s;
+}
+.modal input:focus{border-color:var(--teal);}
+.modal-ok{
+  width:100%;background:var(--teal);color:#000;border:none;
+  font-family:'Baloo 2',sans-serif;font-weight:700;font-size:.95rem;
+  padding:12px;border-radius:10px;cursor:pointer;
+}
+.modal-cancel{
+  background:none;border:none;color:var(--muted);
+  font-family:'Baloo 2',sans-serif;font-size:.82rem;cursor:pointer;
+  margin-top:10px;display:block;width:100%;padding:6px;
+}
+.modal-err{color:var(--red);font-size:.82rem;margin-bottom:8px;display:none;}
+
+@media(max-width:600px){
+  .hero h1{font-size:2.3rem;}
+  .g2,.g3,.io-row{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- MODAL -->
+<div class="modal-ov" id="pwModal">
+  <div class="modal">
+    <div class="modal-icon">🔑</div>
+    <h2>Answer Locked</h2>
+    <p>Enter the password to reveal the answer.</p>
+    <input type="password" id="pwInput" placeholder="••••" maxlength="10">
+    <div class="modal-err" id="pwErr">❌ Wrong password!</div>
+    <button class="modal-ok" onclick="checkPw()">Unlock</button>
+    <button class="modal-cancel" onclick="closePw()">Cancel</button>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-badge">🐍 Python II · Lesson 4</div>
+  <h1>Drawing with Python</h1>
+  <p class="hero-sub">Turtle Graphics · Visual Guide · p.99 – 104</p>
+  <div class="turtle-hero">🐢</div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <button class="nav-btn active" onclick="showTab('learn',this)">📐 Visual Guide</button>
+  <button class="nav-btn" onclick="showTab('quiz',this)">🧠 Quiz</button>
+  <button class="nav-btn" onclick="showTab('code',this)">💻 Problems</button>
+</nav>
+
+<div class="wrap">
+
+<!-- ========== LEARN ========== -->
+<div class="tab active" id="tab-learn">
+
+<!-- ① What is Turtle? -->
+<div class="ccard" style="background:var(--card);border-color:rgba(0,245,196,.15);">
+  <div class="page-tag">📄 Page 99</div>
+  <div class="ccard-title" style="color:var(--teal);">① What is the Turtle Module?</div>
+
+  <div class="g2" style="margin-bottom:18px;">
+    <div>
+      <p style="font-size:.88rem;color:var(--muted);line-height:1.7;margin-bottom:14px;">
+        Python has a special tool called the <strong style="color:var(--teal);">turtle module</strong>.<br>
+        It opens a window with a virtual turtle (cursor).<br>
+        You give commands → the turtle moves → it draws!
+      </p>
+      <div class="code-box">
+        <span class="kw">from</span> turtle <span class="kw">import</span> *<br>
+        miniTurtle = <span class="fn">Turtle</span>()<br>
+        <span class="fn">input</span>(<span class="str">"Press any key to exit ..."</span>)
+      </div>
+    </div>
+    <!-- coordinate SVG -->
+    <div class="coord-wrap">
+      <div style="font-size:.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-bottom:10px;">Coordinate Grid</div>
+      <svg viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:260px;display:block;margin:0 auto;">
+        <!-- axes -->
+        <line x1="20" y1="100" x2="240" y2="100" stroke="rgba(255,255,255,.25)" stroke-width="1.5" marker-end="url(#arrW)"/>
+        <line x1="130" y1="180" x2="130" y2="20" stroke="rgba(255,255,255,.25)" stroke-width="1.5" marker-end="url(#arrW)"/>
+        <!-- labels -->
+        <text x="238" y="95" fill="#7888aa" font-family="Fira Code" font-size="10">x</text>
+        <text x="134" y="18" fill="#7888aa" font-family="Fira Code" font-size="10">y</text>
+        <!-- grid dots -->
+        <circle cx="130" cy="100" r="6" fill="#00f5c4"/>
+        <text x="135" y="118" fill="#00f5c4" font-family="Fira Code" font-size="9">(0,0)</text>
+        <!-- quadrant labels -->
+        <text x="170" y="85" fill="rgba(0,245,196,.5)" font-family="Fira Code" font-size="9">(+,+)</text>
+        <text x="60" y="85" fill="rgba(255,255,255,.25)" font-family="Fira Code" font-size="9">(-,+)</text>
+        <text x="60" y="140" fill="rgba(255,255,255,.25)" font-family="Fira Code" font-size="9">(-,-)</text>
+        <text x="170" y="140" fill="rgba(255,255,255,.25)" font-family="Fira Code" font-size="9">(+,-)</text>
+        <!-- turtle icon -->
+        <text x="118" y="104" font-size="14">🐢</text>
+        <defs>
+          <marker id="arrW" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L6,3 z" fill="rgba(255,255,255,.25)"/>
+          </marker>
+        </defs>
+      </svg>
+      <div style="font-size:.72rem;color:var(--muted);text-align:center;margin-top:6px;">Default position: (0,0) in the center</div>
+    </div>
+  </div>
+
+  <div class="ann-row">
+    <div class="ann"><div class="ann-dot"></div><strong style="color:var(--teal);">from turtle import *</strong> — loads the module</div>
+    <div class="ann li"><div class="ann-dot"></div><strong style="color:var(--lime);">Turtle()</strong> — creates the turtle</div>
+    <div class="ann or"><div class="ann-dot"></div><strong style="color:var(--orange);">input()</strong> — keeps window open</div>
+  </div>
+</div>
+
+<!-- ② Turtle Appearance -->
+<div class="ccard" style="background:var(--card);border-color:rgba(170,255,0,.12);">
+  <div class="page-tag">📄 Page 100</div>
+  <div class="ccard-title" style="color:var(--lime);">② Changing Turtle Appearance</div>
+
+  <div class="shape-gallery">
+    <div class="shape-card">
+      <svg viewBox="0 0 60 60"><text x="30" y="38" text-anchor="middle" font-size="30">🐢</text></svg>
+      <div class="sc-name">turtle</div>
+      <div class="sc-code">.shape("turtle")</div>
+    </div>
+    <div class="shape-card">
+      <svg viewBox="0 0 60 60"><text x="30" y="38" text-anchor="middle" font-size="30">➤</text></svg>
+      <div class="sc-name">arrow</div>
+      <div class="sc-code">.shape("arrow")</div>
+    </div>
+    <div class="shape-card">
+      <svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="20" fill="none" stroke="rgba(0,245,196,.6)" stroke-width="2"/></svg>
+      <div class="sc-name">circle</div>
+      <div class="sc-code">.shape("circle")</div>
+    </div>
+    <div class="shape-card">
+      <svg viewBox="0 0 60 60"><rect x="15" y="15" width="30" height="30" fill="none" stroke="rgba(0,245,196,.6)" stroke-width="2"/></svg>
+      <div class="sc-name">square</div>
+      <div class="sc-code">.shape("square")</div>
+    </div>
+    <div class="shape-card">
+      <svg viewBox="0 0 60 60"><polygon points="30,10 50,50 10,50" fill="none" stroke="rgba(0,245,196,.6)" stroke-width="2"/></svg>
+      <div class="sc-name">triangle</div>
+      <div class="sc-code">.shape("triangle")</div>
+    </div>
+  </div>
+
+  <!-- color + size code -->
+  <div class="code-box" style="margin-top:16px;">
+    miniTurtle.<span class="mtd">shape</span>(<span class="str">"turtle"</span>)&nbsp;&nbsp;&nbsp;<span class="cmt"># change shape</span><br>
+    miniTurtle.<span class="mtd">color</span>(<span class="str">"green"</span>)&nbsp;&nbsp;&nbsp;&nbsp;<span class="cmt"># change color</span><br>
+    miniTurtle.<span class="mtd">shapesize</span>(<span class="num">2</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="cmt"># change size</span>
+  </div>
+</div>
+
+<!-- ③ Moving the Turtle -->
+<div class="ccard" style="background:var(--card);border-color:rgba(77,201,255,.12);">
+  <div class="page-tag">📄 Page 100–101</div>
+  <div class="ccard-title" style="color:var(--blue);">③ Moving the Turtle</div>
+
+  <!-- movement diagram -->
+  <svg viewBox="0 0 500 100" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:500px;display:block;margin:0 auto 16px;">
+    <!-- track line -->
+    <line x1="60" y1="50" x2="440" y2="50" stroke="rgba(77,201,255,.3)" stroke-width="2" stroke-dasharray="6,4"/>
+    <!-- turtle start -->
+    <text x="48" y="54" font-size="20">🐢</text>
+    <text x="30" y="76" fill="#7888aa" font-family="Fira Code" font-size="9">start</text>
+    <!-- arrow -->
+    <line x1="80" y1="50" x2="390" y2="50" stroke="#4dc9ff" stroke-width="2.5" marker-end="url(#arrB)"/>
+    <!-- label -->
+    <text x="200" y="38" fill="#4dc9ff" font-family="Fira Code" font-size="11" text-anchor="middle">forward(100)</text>
+    <text x="200" y="26" fill="#7888aa" font-family="Fira Code" font-size="9" text-anchor="middle">distance = 100 units</text>
+    <!-- turtle end -->
+    <text x="400" y="54" font-size="20">🐢</text>
+    <defs>
+      <marker id="arrB" markerWidth="7" markerHeight="7" refX="3" refY="3" orient="auto">
+        <path d="M0,0 L0,6 L7,3 z" fill="#4dc9ff"/>
+      </marker>
+    </defs>
+  </svg>
+
+  <table class="func-table">
+    <tr><th>Function</th><th>What it does</th><th>Example</th></tr>
+    <tr><td class="fc">forward(n)</td><td>Move forward by n steps</td><td class="ex">forward(100)</td></tr>
+    <tr><td class="fc">backward(n)</td><td>Move backward by n steps</td><td class="ex">backward(50)</td></tr>
+    <tr><td class="fc">left(deg)</td><td>Turn left by degrees</td><td class="ex">left(90)</td></tr>
+    <tr><td class="fc">right(deg)</td><td>Turn right by degrees</td><td class="ex">right(45)</td></tr>
+  </table>
+</div>
+
+<!-- ④ Drawing Shapes -->
+<div class="ccard" style="background:var(--card);border-color:rgba(255,225,53,.12);">
+  <div class="page-tag">📄 Page 101</div>
+  <div class="ccard-title" style="color:var(--yellow);">④ Drawing a Square & Circle</div>
+
+  <div class="g2">
+    <!-- square steps -->
+    <div>
+      <div style="font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--yellow);margin-bottom:10px;">Square (4 sides)</div>
+      <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:160px;display:block;margin:0 auto 10px;">
+        <!-- square path with arrows -->
+        <rect x="30" y="30" width="100" height="100" fill="none" stroke="rgba(255,225,53,.5)" stroke-width="2" stroke-dasharray="5,3"/>
+        <!-- side labels -->
+        <text x="80" y="22" fill="#ffe135" font-family="Fira Code" font-size="9" text-anchor="middle">forward(100)</text>
+        <text x="148" y="85" fill="#ffe135" font-family="Fira Code" font-size="9" text-anchor="middle" transform="rotate(90,148,85)">forward(100)</text>
+        <!-- turtle -->
+        <text x="18" y="38" font-size="14">🐢</text>
+        <!-- turn indicator -->
+        <text x="18" y="60" fill="#7888aa" font-family="Fira Code" font-size="8">left(90)</text>
+      </svg>
+      <div class="code-box" style="font-size:.76rem;">
+        <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">4</span>):<br>
+        &nbsp;&nbsp;miniTurtle.<span class="mtd">forward</span>(<span class="num">100</span>)<br>
+        &nbsp;&nbsp;miniTurtle.<span class="mtd">left</span>(<span class="num">90</span>)
+      </div>
+    </div>
+    <!-- circle -->
+    <div>
+      <div style="font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:10px;">Circle</div>
+      <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:160px;display:block;margin:0 auto 10px;">
+        <circle cx="80" cy="85" r="55" fill="none" stroke="rgba(255,70,85,.5)" stroke-width="2"/>
+        <!-- radius arrow -->
+        <line x1="80" y1="85" x2="135" y2="85" stroke="rgba(255,70,85,.6)" stroke-width="1.5" stroke-dasharray="4,2"/>
+        <text x="100" y="80" fill="#ff4655" font-family="Fira Code" font-size="8">r=55</text>
+        <text x="80" y="22" fill="#7888aa" font-family="Fira Code" font-size="8" text-anchor="middle">circle(radius)</text>
+        <text x="18" y="98" font-size="14">🐢</text>
+      </svg>
+      <div class="code-box" style="font-size:.76rem;">
+        miniTurtle.<span class="mtd">circle</span>(<span class="num">100</span>)<br>
+        <span class="cmt"># radius = 100</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ann-row" style="margin-top:14px;">
+    <div class="ann yw"><div class="ann-dot"></div>Rotate <strong>90°</strong> × 4 sides = full square</div>
+    <div class="ann rd"><div class="ann-dot"></div><strong style="color:var(--red);">hideturtle()</strong> hides the cursor icon</div>
+    <div class="ann bl"><div class="ann-dot"></div><strong style="color:var(--blue);">pencolor("red")</strong> changes line color</div>
+  </div>
+</div>
+
+<!-- ⑤ Drawing with Loops -->
+<div class="ccard" style="background:var(--card);border-color:rgba(199,125,255,.12);">
+  <div class="page-tag">📄 Page 102</div>
+  <div class="ccard-title" style="color:var(--purple);">⑤ Drawing with Loops</div>
+
+  <div class="g2">
+    <!-- for loop -->
+    <div>
+      <div style="font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--purple);margin-bottom:10px;">for loop — repeat exact times</div>
+      <div class="loop-diagram">
+        <div class="ld-side" style="background:var(--purple);"></div>
+        <div class="ld-content">
+          <div class="code-box" style="font-size:.78rem;">
+            <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">4</span>):<br>
+            &nbsp;&nbsp;miniTurtle.<span class="mtd">forward</span>(<span class="num">100</span>)<br>
+            &nbsp;&nbsp;miniTurtle.<span class="mtd">left</span>(<span class="num">90</span>)
+          </div>
+          <div style="font-size:.75rem;color:var(--muted);margin-top:8px;">Runs 4 times → draws a square</div>
+        </div>
+      </div>
+    </div>
+    <!-- while loop -->
+    <div>
+      <div style="font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin-bottom:10px;">while loop — repeat while condition true</div>
+      <div class="loop-diagram">
+        <div class="ld-side" style="background:var(--orange);"></div>
+        <div class="ld-content">
+          <div class="code-box" style="font-size:.78rem;">
+            n = <span class="num">20</span><br>
+            <span class="kw">while</span> n &lt;= <span class="num">80</span>:<br>
+            &nbsp;&nbsp;miniTurtle.<span class="mtd">circle</span>(n)<br>
+            &nbsp;&nbsp;n = n + <span class="num">20</span>
+          </div>
+          <div style="font-size:.75rem;color:var(--muted);margin-top:8px;">Draws circles: 20 → 40 → 60 → 80</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- while loop flow -->
+  <div style="margin-top:16px;">
+    <div style="font-size:.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;">while loop — how it works</div>
+    <div class="flow-strip">
+      <div class="flow-node hi"><span class="ni">🔢</span>n=20<span class="nl">set counter</span></div>
+      <div class="flow-arr">→</div>
+      <div class="flow-node"><span class="ni">❓</span>n≤80?<span class="nl">check</span></div>
+      <div class="flow-arr">→</div>
+      <div class="flow-node"><span class="ni">⭕</span>draw circle(n)<span class="nl">run body</span></div>
+      <div class="flow-arr">→</div>
+      <div class="flow-node"><span class="ni">➕</span>n=n+20<span class="nl">increase</span></div>
+      <div class="flow-arr">↩️</div>
+      <div class="flow-node" style="border-color:var(--red)"><span class="ni">🛑</span>n>80<span class="nl">stop</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ⑥ Nested Loops -->
+<div class="ccard" style="background:var(--card);border-color:rgba(255,70,85,.12);">
+  <div class="page-tag">📄 Page 103</div>
+  <div class="ccard-title" style="color:var(--red);">⑥ Nested Loops — Loop inside a Loop</div>
+
+  <div class="g2">
+    <div>
+      <p style="font-size:.85rem;color:var(--muted);margin-bottom:12px;line-height:1.7;">
+        A <strong style="color:var(--red);">nested loop</strong> is a loop inside another loop.<br>
+        It creates complex, beautiful patterns!
+      </p>
+      <div class="code-box" style="font-size:.76rem;">
+        <span class="kw">for</span> j <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>,<span class="num">50</span>):&nbsp;<span class="cmt"># outer</span><br>
+        &nbsp;&nbsp;<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>,<span class="num">6</span>):&nbsp;<span class="cmt"># inner</span><br>
+        &nbsp;&nbsp;&nbsp;&nbsp;miniTurtle.<span class="mtd">left</span>(<span class="num">150</span>)<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;miniTurtle.<span class="mtd">forward</span>(<span class="num">300</span>)<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;miniTurtle.<span class="mtd">left</span>(<span class="num">5</span>)
+      </div>
+    </div>
+    <!-- nested diagram -->
+    <div>
+      <svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:200px;display:block;margin:0 auto;">
+        <!-- outer box -->
+        <rect x="10" y="10" width="180" height="160" rx="12" fill="rgba(255,70,85,.05)" stroke="rgba(255,70,85,.4)" stroke-width="2" stroke-dasharray="6,3"/>
+        <text x="22" y="30" fill="#ff4655" font-family="Fira Code" font-size="10">outer loop (j)</text>
+        <!-- inner box -->
+        <rect x="30" y="42" width="140" height="110" rx="10" fill="rgba(199,125,255,.05)" stroke="rgba(199,125,255,.4)" stroke-width="2" stroke-dasharray="4,2"/>
+        <text x="44" y="60" fill="#c77dff" font-family="Fira Code" font-size="10">inner loop (i)</text>
+        <!-- action -->
+        <rect x="50" y="72" width="100" height="60" rx="8" fill="rgba(0,245,196,.05)" stroke="rgba(0,245,196,.25)" stroke-width="1"/>
+        <text x="100" y="96" fill="#00f5c4" font-family="Fira Code" font-size="9" text-anchor="middle">left(150)</text>
+        <text x="100" y="110" fill="#00f5c4" font-family="Fira Code" font-size="9" text-anchor="middle">forward(300)</text>
+        <text x="100" y="124" fill="#00f5c4" font-family="Fira Code" font-size="9" text-anchor="middle">left(5)</text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- ⑦ Key Functions Reference -->
+<div class="ccard" style="background:var(--card);border-color:rgba(0,245,196,.12);">
+  <div class="page-tag">📄 Page 99–103</div>
+  <div class="ccard-title" style="color:var(--teal);">⑦ Quick Reference — All Functions</div>
+
+  <table class="func-table">
+    <tr><th>Function</th><th>What it does</th><th>Example</th></tr>
+    <tr><td class="fc">shape("x")</td><td>Changes the turtle's shape</td><td class="ex">shape("turtle")</td></tr>
+    <tr><td class="fc">color("x")</td><td>Changes turtle body color</td><td class="ex">color("green")</td></tr>
+    <tr><td class="fc">shapesize(n)</td><td>Changes turtle size</td><td class="ex">shapesize(2)</td></tr>
+    <tr><td class="fc">forward(n)</td><td>Moves forward n steps</td><td class="ex">forward(100)</td></tr>
+    <tr><td class="fc">backward(n)</td><td>Moves backward n steps</td><td class="ex">backward(50)</td></tr>
+    <tr><td class="fc">left(deg)</td><td>Rotates left by degrees</td><td class="ex">left(90)</td></tr>
+    <tr><td class="fc">right(deg)</td><td>Rotates right by degrees</td><td class="ex">right(144)</td></tr>
+    <tr><td class="fc">circle(r)</td><td>Draws a circle, r = radius</td><td class="ex">circle(100)</td></tr>
+    <tr><td class="fc">pencolor("x")</td><td>Changes the line color</td><td class="ex">pencolor("red")</td></tr>
+    <tr><td class="fc">pensize(n)</td><td>Changes pen line thickness</td><td class="ex">pensize(3)</td></tr>
+    <tr><td class="fc">hideturtle()</td><td>Hides the turtle icon</td><td class="ex">hideturtle()</td></tr>
+    <tr><td class="fc">input("...")</td><td>Keeps window open</td><td class="ex">input("Press key...")</td></tr>
+  </table>
+</div>
+
+</div><!-- /learn -->
+
+<!-- ========== QUIZ ========== -->
+<div class="tab" id="tab-quiz">
+  <div class="quiz-header">
+    <div style="font-size:.68rem;letter-spacing:3px;text-transform:uppercase;color:var(--teal);">Score</div>
+    <div class="score-pill" id="scorePill">0 / 8</div>
+  </div>
+  <button class="reset-btn" onclick="resetQuiz()" style="margin-bottom:24px;">🔄 Reset</button>
+
+  <div class="qcard" id="q1">
+    <div class="qn">Q 01</div>
+    <div class="qq">What module is used to draw shapes in Python?</div>
+    <div class="qopts">
+      <button class="qopt" onclick="ans(this,false,'q1')">draw</button>
+      <button class="qopt" onclick="ans(this,true,'q1')">turtle</button>
+      <button class="qopt" onclick="ans(this,false,'q1')">shape</button>
+      <button class="qopt" onclick="ans(this,false,'q1')">graphics</button>
+    </div>
+    <div class="qfb" id="fb-q1"></div>
+  </div>
+
+  <div class="qcard" id="q2">
+    <div class="qn">Q 02</div>
+    <div class="qq">What is the default position of the turtle?</div>
+    <div class="qopts">
+      <button class="qopt" onclick="ans(this,false,'q2')">(10, 10)</button>
+      <button class="qopt" onclick="ans(this,true,'q2')">(0, 0) — center of the window</button>
+      <button class="qopt" onclick="ans(this,false,'q2')">(100, 100)</button>
+      <button class="qopt" onclick="ans(this,false,'q2')">(50, 50)</button>
+    </div>
+    <div class="qfb" id="fb-q2"></div>
+  </div>
+
+  <div class="qcard" id="q3">
+    <div class="qn">Q 03</div>
+    <div class="qq">Which function moves the turtle forward?</div>
+    <div class="qopts">
+      <button class="qopt" onclick="ans(this,false,'q3')">move()</button>
+      <button class="qopt" onclick="ans(this,true,'q3')">forward()</button>
+      <button class="qopt" onclick="ans(this,false,'q3')">go()</button>
+      <button class="qopt" onclick="ans(this,false,'q3')">step()</button>
+    </div>
+    <div class="qfb" id="fb-q3"></div>
+  </div>
+
+  <div class="qcard" id="q4">
+    <div class="qn">Q 04</div>
+    <div class="qq">What does <code>left(90)</code> do?</div>
+    <div class="qopts">
+      <button class="qopt" onclick="ans(this,false,'q4')">Move 90 steps forward</button>
+      <button class="qopt" onclick="ans(this,false,'q4')">Turn right by 90 degrees</button>
+      <button class="qopt" onclick="ans(this,true,'q4')">Turn left by 90 degrees</button>
+      <button class="qopt" onclick="ans(this,false,'q4')">Draw a 90-unit line</button>
+    </div>
+    <div class="qfb" id="fb-q4"></div>
+  </div>
+
+  <div class="qcard" id="q5">
+    <div class="qn">Q 05</div>
+    <div class="qq">What does <code>circle(50)</code> draw?</div>
+    <div class="qopts">
+      <button class="qopt" onclick="ans(this,false,'q5')">A square with side 50</button>
+      <button class="qopt" onclick="ans(this,true,'q5')">A circle with radius 50</button>
+      <button class="qopt" onclick="ans(this,false,'q5')">A circle with diameter 50</button>
+      <button class="qopt" onclick="ans(this,false,'q5')">Move forward 50</button>
+    </div>
+    <div class="qfb" id="fb-q5"></div>
+  </div>
+
+  <div class="qcard" id="q6">
+    <div class="qn">Q 06</div>
+    <div class="qq">Which function hides the turtle icon from the screen?</div>
+    <div class="qopts">
+      <button class="qopt" onclick="ans(this,false,'q6')">remove()</button>
+      <button class="qopt" onclick="ans(this,true,'q6')">hideturtle()</button>
+      <button class="qopt" onclick="ans(this,false,'q6')">invisible()</button>
+      <button class="qopt" onclick="ans(this,false,'q6')">clear()</button>
+    </div>
+    <div class="qfb" id="fb-q6"></div>
+  </div>
+
+  <div class="qcard" id="q7">
+    <div class="qn">Q 07</div>
+    <div class="qq">To draw a square using a for loop, how many times must the loop run?</div>
+    <div class="qopts">
+      <button class="qopt" onclick="ans(this,false,'q7')">3</button>
+      <button class="qopt" onclick="ans(this,true,'q7')">4</button>
+      <button class="qopt" onclick="ans(this,false,'q7')">5</button>
+      <button class="qopt" onclick="ans(this,false,'q7')">6</button>
+    </div>
+    <div class="qfb" id="fb-q7"></div>
+  </div>
+
+  <div class="qcard" id="q8">
+    <div class="qn">Q 08</div>
+    <div class="qq">What does <code>pencolor("red")</code> change?</div>
+    <div class="qopts">
+      <button class="qopt" onclick="ans(this,false,'q8')">The turtle's body color</button>
+      <button class="qopt" onclick="ans(this,false,'q8')">The background color</button>
+      <button class="qopt" onclick="ans(this,true,'q8')">The color of the lines drawn</button>
+      <button class="qopt" onclick="ans(this,false,'q8')">The turtle's size</button>
+    </div>
+    <div class="qfb" id="fb-q8"></div>
+  </div>
+</div>
+
+<!-- ========== PROBLEMS ========== -->
+<div class="tab" id="tab-code">
+
+  <div class="pcard lv1">
+    <span class="lv-badge">⭐ Level 1 — Very Easy</span>
+    <h3>🐢 Hello Turtle!</h3>
+    <p>Import the turtle module. Create a turtle. Keep the window open with input().</p>
+    <div class="io-row">
+      <div class="io-box"><label>Input</label><code>(none)</code></div>
+      <div class="io-box"><label>Output</label><code>A turtle window appears</code></div>
+    </div>
+    <div class="hint-strip">💡 Use <code style="font-family:'Fira Code',monospace;">from turtle import *</code> then <code style="font-family:'Fira Code',monospace;">Turtle()</code></div>
+    <button class="ans-toggle" onclick="toggleAns(this,'a1')">🔑 Show Answer</button>
+    <div class="ans-section" id="a1">
+      <div class="code-block"><span class="kw">from</span> turtle <span class="kw">import</span> *<br>miniTurtle = <span class="fn">Turtle</span>()<br><span class="fn">input</span>(<span class="str">"Press any key to exit ..."</span>)</div>
+    </div>
+  </div>
+
+  <div class="pcard lv2">
+    <span class="lv-badge">⭐⭐ Level 2 — Easy</span>
+    <h3>🟩 Green Turtle Line</h3>
+    <p>Make a green turtle, size 2, and move it forward 150 steps.</p>
+    <div class="io-row">
+      <div class="io-box"><label>Input</label><code>(none)</code></div>
+      <div class="io-box"><label>Output</label><code>A green turtle draws a line</code></div>
+    </div>
+    <div class="hint-strip">💡 Use <code style="font-family:'Fira Code',monospace;">.color("green")</code>, <code style="font-family:'Fira Code',monospace;">.shapesize(2)</code>, <code style="font-family:'Fira Code',monospace;">.forward(150)</code></div>
+    <button class="ans-toggle" onclick="toggleAns(this,'a2')">🔑 Show Answer</button>
+    <div class="ans-section" id="a2">
+      <div class="code-block"><span class="kw">from</span> turtle <span class="kw">import</span> *<br>miniTurtle = <span class="fn">Turtle</span>()<br>miniTurtle.<span class="mtd">shape</span>(<span class="str">"turtle"</span>)<br>miniTurtle.<span class="mtd">color</span>(<span class="str">"green"</span>)<br>miniTurtle.<span class="mtd">shapesize</span>(<span class="num">2</span>)<br>miniTurtle.<span class="mtd">forward</span>(<span class="num">150</span>)<br><span class="fn">input</span>(<span class="str">"Press any key to exit ..."</span>)</div>
+    </div>
+  </div>
+
+  <div class="pcard lv3">
+    <span class="lv-badge">⭐⭐⭐ Level 3 — Medium</span>
+    <h3>🔲 Draw a Square with a Loop</h3>
+    <p>Use a <strong>for loop</strong> to draw a square. Each side is 100 steps. Turn left 90° each time.</p>
+    <div class="io-row">
+      <div class="io-box"><label>Input</label><code>(none)</code></div>
+      <div class="io-box"><label>Output</label><code>A square appears on screen</code></div>
+    </div>
+    <div class="hint-strip">💡 <code style="font-family:'Fira Code',monospace;">for i in range(4):</code> then forward and left</div>
+    <button class="ans-toggle" onclick="toggleAns(this,'a3')">🔑 Show Answer</button>
+    <div class="ans-section" id="a3">
+      <div class="code-block"><span class="kw">from</span> turtle <span class="kw">import</span> *<br>miniTurtle = <span class="fn">Turtle</span>()<br>miniTurtle.<span class="mtd">shape</span>(<span class="str">"turtle"</span>)<br>miniTurtle.<span class="mtd">color</span>(<span class="str">"green"</span>)<br>miniTurtle.<span class="mtd">shapesize</span>(<span class="num">4</span>)<br><span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">4</span>):<br>&nbsp;&nbsp;&nbsp;&nbsp;miniTurtle.<span class="mtd">forward</span>(<span class="num">100</span>)<br>&nbsp;&nbsp;&nbsp;&nbsp;miniTurtle.<span class="mtd">left</span>(<span class="num">90</span>)<br><span class="fn">input</span>(<span class="str">"Press any key to exit ..."</span>)</div>
+    </div>
+  </div>
+
+  <div class="pcard lv4">
+    <span class="lv-badge">⭐⭐⭐⭐ Level 4 — Hard</span>
+    <h3>⭕ Growing Circles with While</h3>
+    <p>Use a <strong>while loop</strong> to draw circles. Start at radius 20. Keep drawing until radius reaches 80. Each time, add 20 to the radius.</p>
+    <div class="io-row">
+      <div class="io-box"><label>Input</label><code>(none)</code></div>
+      <div class="io-box"><label>Output</label><code>4 circles, each bigger</code></div>
+    </div>
+    <div class="hint-strip">💡 <code style="font-family:'Fira Code',monospace;">n=20</code>, <code style="font-family:'Fira Code',monospace;">while n&lt;=80:</code>, <code style="font-family:'Fira Code',monospace;">n=n+20</code></div>
+    <button class="ans-toggle" onclick="toggleAns(this,'a4')">🔑 Show Answer</button>
+    <div class="ans-section" id="a4">
+      <div class="code-block"><span class="kw">from</span> turtle <span class="kw">import</span> *<br>miniTurtle = <span class="fn">Turtle</span>()<br>miniTurtle.<span class="mtd">shape</span>(<span class="str">"turtle"</span>)<br>miniTurtle.<span class="mtd">hideturtle</span>()<br>miniTurtle.<span class="mtd">pensize</span>(<span class="num">3</span>)<br>miniTurtle.<span class="mtd">pencolor</span>(<span class="str">"green"</span>)<br>n = <span class="num">20</span><br><span class="kw">while</span> n &lt;= <span class="num">80</span>:<br>&nbsp;&nbsp;&nbsp;&nbsp;miniTurtle.<span class="mtd">circle</span>(n)<br>&nbsp;&nbsp;&nbsp;&nbsp;n = n + <span class="num">20</span><br><span class="fn">input</span>(<span class="str">"Press any key to exit ..."</span>)</div>
+    </div>
+  </div>
+
+  <div class="pcard lv5">
+    <span class="lv-badge">⭐⭐⭐⭐⭐ Level 5 — Challenge</span>
+    <h3>⭐ Draw a Star Pattern</h3>
+    <p>Use a <strong>for loop</strong> with <code>range(25)</code>. Each step: go forward <code>i*6</code> steps, turn right <code>144</code> degrees. Use pencolor "red".</p>
+    <div class="io-row">
+      <div class="io-box"><label>Input</label><code>(none)</code></div>
+      <div class="io-box"><label>Output</label><code>A star spiral pattern in red</code></div>
+    </div>
+    <div class="hint-strip">💡 <code style="font-family:'Fira Code',monospace;">forward(i*6)</code> and <code style="font-family:'Fira Code',monospace;">right(144)</code> — 144° makes a 5-point star!</div>
+    <button class="ans-toggle" onclick="toggleAns(this,'a5')">🔑 Show Answer</button>
+    <div class="ans-section" id="a5">
+      <div class="code-block"><span class="kw">from</span> turtle <span class="kw">import</span> *<br>miniTurtle = <span class="fn">Turtle</span>()<br>miniTurtle.<span class="mtd">shape</span>(<span class="str">"turtle"</span>)<br>miniTurtle.<span class="mtd">color</span>(<span class="str">"green"</span>)<br>miniTurtle.<span class="mtd">shapesize</span>(<span class="num">2</span>)<br>miniTurtle.<span class="mtd">pencolor</span>(<span class="str">"red"</span>)<br>miniTurtle.<span class="mtd">hideturtle</span>()<br><span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">25</span>):<br>&nbsp;&nbsp;&nbsp;&nbsp;miniTurtle.<span class="mtd">forward</span>(i * <span class="num">6</span>)<br>&nbsp;&nbsp;&nbsp;&nbsp;miniTurtle.<span class="mtd">right</span>(<span class="num">144</span>)<br><span class="fn">input</span>(<span class="str">"Press any key to exit ..."</span>)</div>
+    </div>
+  </div>
+
+</div>
+</div><!-- /wrap -->
+
+<script>
+function showTab(id,btn){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+let score=0,answered={};
+function ans(btn,correct,qid){
+  if(answered[qid])return;
+  answered[qid]=true;
+  btn.closest('.qcard').querySelectorAll('.qopt').forEach(o=>o.disabled=true);
+  const fb=document.getElementById('fb-'+qid);
+  if(correct){btn.classList.add('correct');score++;fb.textContent='✅ Correct!';fb.className='qfb show ok';}
+  else{btn.classList.add('wrong');fb.textContent='❌ Try reviewing the lesson!';fb.className='qfb show no';}
+  document.getElementById('scorePill').textContent=score+' / 8';
+}
+function resetQuiz(){
+  score=0;answered={};
+  document.getElementById('scorePill').textContent='0 / 8';
+  document.querySelectorAll('.qopt').forEach(o=>{o.disabled=false;o.classList.remove('correct','wrong');});
+  document.querySelectorAll('.qfb').forEach(f=>f.className='qfb');
+}
+
+let pendingId=null;
+function toggleAns(btn,id){
+  const s=document.getElementById(id);
+  if(s.classList.contains('open')){s.classList.remove('open');btn.textContent='🔑 Show Answer';return;}
+  pendingId=id;
+  document.getElementById('pwModal').classList.add('show');
+  document.getElementById('pwInput').value='';
+  document.getElementById('pwErr').style.display='none';
+  setTimeout(()=>document.getElementById('pwInput').focus(),100);
+}
+function checkPw(){
+  if(document.getElementById('pwInput').value.trim()==='csa1'){
+    document.getElementById('pwModal').classList.remove('show');
+    const s=document.getElementById(pendingId);
+    s.classList.add('open');
+    s.previousElementSibling.textContent='🔒 Hide Answer';
+  }else{
+    document.getElementById('pwErr').style.display='block';
+    document.getElementById('pwInput').value='';
+  }
+}
+function closePw(){document.getElementById('pwModal').classList.remove('show');pendingId=null;}
+document.getElementById('pwInput').addEventListener('keydown',e=>{if(e.key==='Enter')checkPw();if(e.key==='Escape')closePw();});
+</script>
+</body>
+</html>
